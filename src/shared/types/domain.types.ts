@@ -53,6 +53,13 @@ export interface SilverPlayer {
   ingested_at?: string;
 }
 
+export interface PlayerImageResponse {
+  player_id: number;
+  image_url: string | null;
+  thumbnail_url: string | null;
+  wikipedia_url: string | null;
+}
+
 export interface CreatePlayerPayload {
   player_id: number;
   player_name: string;

@@ -17,6 +17,7 @@ import { Card } from '../../../shared/components/ui/Card';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
+import { HeroPhonePreview } from '../components/HeroPhonePreview';
 
 const HERO_CLUB_PARTNERS = [
   { club_id: 418, name: 'Real Madrid', short: 'Real Madrid' },
@@ -144,132 +145,9 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Right Smooth Showcase Preview with Floating Glass Cards */}
+            {/* Right Working Phone Preview */}
             <div className="lg:col-span-6 relative">
-              <div className="relative mx-auto max-w-[440px]">
-                {/* Main Smooth Elevated Frame */}
-                <div className="rounded-[2.25rem] bg-[var(--bg-surface)] border border-[var(--border-strong)]/80 p-6 sm:p-7 shadow-[var(--shadow-float)] space-y-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-xs font-medium text-[var(--text-muted)]">
-                        {t('clubRoi.title')}
-                      </div>
-                      <div className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">
-                        Top-5 League Efficiency
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
-                        +182.4%
-                      </div>
-                      <div className="text-[11px] font-semibold text-[var(--accent-positive)] font-mono-num">
-                        +18.2% YoY
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Smooth Curved SVG Area Chart */}
-                  <div className="relative pt-2">
-                    <svg
-                      viewBox="0 0 360 118"
-                      className="w-full h-28 overflow-visible"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="heroCurveFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--accent-secondary)" stopOpacity="0.18" />
-                          <stop offset="100%" stopColor="var(--accent-secondary)" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M 8 88 C 52 84, 78 52, 122 56 C 168 60, 198 22, 248 28 C 292 33, 322 14, 352 10 L 352 110 L 8 110 Z"
-                        fill="url(#heroCurveFill)"
-                      />
-                      <path
-                        d="M 8 88 C 52 84, 78 52, 122 56 C 168 60, 198 22, 248 28 C 292 33, 322 14, 352 10"
-                        fill="none"
-                        stroke="var(--accent-secondary)"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx="248"
-                        cy="28"
-                        r="4.5"
-                        fill="var(--bg-surface)"
-                        stroke="var(--accent-negative)"
-                        strokeWidth="2.5"
-                      />
-                    </svg>
-                    <div className="flex justify-between text-[10px] font-medium text-[var(--text-muted)] px-1 pt-1">
-                      <span>2019</span>
-                      <span>2020</span>
-                      <span>2021</span>
-                      <span>2022</span>
-                      <span>2023</span>
-                      <span>2024</span>
-                    </div>
-                  </div>
-
-                  {/* Clean Club Rows */}
-                  <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
-                    <div className="text-xs font-semibold text-[var(--text-primary)]">
-                      {t('clubExplorer.title')}
-                    </div>
-                    {[
-                      { id: 15, name: 'Bayer 04 Leverkusen', meta: 'L1 · 2024/25', val: '+182.4%', pos: true },
-                      { id: 11, name: 'Arsenal FC', meta: 'GB1 · 2024/25', val: '+114.8%', pos: true },
-                      { id: 418, name: 'Real Madrid', meta: 'ES1 · 2024/25', val: '+96.2%', pos: true },
-                    ].map((row) => (
-                      <div
-                        key={row.id}
-                        className="flex items-center justify-between gap-3 py-1.5"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <ClubCrest clubId={row.id} clubName={row.name} size="sm" />
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
-                              {row.name}
-                            </div>
-                            <div className="text-[11px] text-[var(--text-muted)]">{row.meta}</div>
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold font-mono-num text-[var(--accent-positive)]">
-                          {row.val}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Floating Stat Card (Right) */}
-                <div className="hidden sm:block absolute -right-8 top-28 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] px-4 py-3 shadow-[var(--shadow-float)]">
-                  <div className="text-[10px] font-medium text-[var(--text-muted)]">
-                    {t('clubRoi.columns.valueGain')}
-                  </div>
-                  <div className="text-lg font-bold tracking-tight text-[var(--text-primary)] tabular-nums mt-0.5">
-                    €142.8M
-                  </div>
-                  <div className="text-[10px] text-[var(--accent-positive)] font-medium mt-0.5">
-                    +€24.1M vs prior window
-                  </div>
-                </div>
-
-                {/* Floating Split Card (Left) */}
-                <div className="hidden sm:block absolute -left-8 bottom-24 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] px-4 py-3 shadow-[var(--shadow-float)] w-44">
-                  <div className="text-[10px] font-medium text-[var(--text-muted)] mb-1.5">
-                    {t('scouting.columns.ratio')}
-                  </div>
-                  <div className="h-2 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden flex">
-                    <div className="h-full w-3/5 bg-[#6366f1]" />
-                    <div className="h-full w-2/5 bg-[var(--accent-positive)]" />
-                  </div>
-                  <div className="flex items-center justify-between mt-2 text-xs font-bold font-mono-num text-[var(--text-primary)]">
-                    <span>U23 Fair</span>
-                    <span>1.71x</span>
-                  </div>
-                </div>
-              </div>
+              <HeroPhonePreview />
             </div>
           </div>
 

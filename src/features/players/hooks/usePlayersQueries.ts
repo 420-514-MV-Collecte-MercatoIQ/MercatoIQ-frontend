@@ -9,6 +9,7 @@ import {
   createPlayer,
   deletePlayer,
   getPlayerById,
+  getPlayerImage,
   getPlayers,
   updatePlayer,
 } from '../api/playersApi';
@@ -28,6 +29,17 @@ export function usePlayerDetailQuery(playerId: number) {
     queryKey: ['players', 'detail', isDemoMode, playerId],
     queryFn: () => getPlayerById(playerId),
     enabled: Number.isFinite(playerId) && playerId > 0,
+  });
+}
+
+export function usePlayerImageQuery(playerId: number, playerName?: string) {
+  const { isDemoMode } = useDemoMode();
+  return useQuery({
+    queryKey: ['players', 'image', isDemoMode, playerId, playerName ?? ''],
+    queryFn: () => getPlayerImage(playerId, playerName),
+    enabled: Number.isFinite(playerId) && playerId > 0,
+    staleTime: 10 * 60_000,
+    retry: false,
   });
 }
 
