@@ -245,3 +245,30 @@ export interface UclVsDomesticQueryParams extends PaginationParams, AnalyticsFil
 }
 
 export interface SuperSubsQueryParams extends PaginationParams, AnalyticsFilterParams {}
+
+export type PipelineLayer = 'all' | 'bronze' | 'silver' | 'gold';
+export type PipelineTrigger = 'cron' | 'manual' | 'crud';
+export type PipelineRunStatus = 'running' | 'success' | 'failed';
+
+export interface PipelineLog {
+  run_id: string;
+  trigger_type: PipelineTrigger;
+  layer: PipelineLayer;
+  status: PipelineRunStatus;
+  started_at: string;
+  completed_at?: string | null;
+  duration_ms: number;
+  records_processed: number;
+  error_message: string | null;
+}
+
+export interface AdminMetrics {
+  counts: { bronze: number; silver: number; gold: number };
+  totalUniqueBronzeObservations: number;
+  lastRunDurationMs: number | null;
+  successRatePct: number;
+  isRunning: boolean;
+  recentRuns: PipelineLog[];
+  triggerBreakdown: Record<PipelineTrigger, { success: number; failed: number }>;
+  redis: { connected: boolean };
+}

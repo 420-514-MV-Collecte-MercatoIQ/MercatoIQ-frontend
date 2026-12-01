@@ -2,6 +2,7 @@ import { normalizePagination } from '../api/queryParams';
 import { COMPETITIONS } from '../types/constants';
 import type { PaginatedResponse } from '../types/common.types';
 import type {
+  AdminMetrics,
   ClubQueryParams,
   ClubRoiQueryParams,
   CreatePlayerPayload,
@@ -30,6 +31,7 @@ import {
   DEMO_SUPER_SUBS,
   DEMO_UCL_VS_DOMESTIC,
 } from './analyticsFixtures';
+import { DEMO_ADMIN_METRICS } from './adminFixtures';
 import { DEMO_CLUBS } from './referenceFixtures';
 import { INITIAL_DEMO_PLAYERS, INITIAL_DEMO_TRANSFERS } from './silverFixtures';
 
@@ -51,6 +53,10 @@ function paginateItems<T>(items: T[], page: number, limit: number): PaginatedRes
 }
 
 export const demoDataService = {
+  getAdminMetrics(): AdminMetrics {
+    return DEMO_ADMIN_METRICS;
+  },
+
   getKpis(query: KpisQueryParams): GoldKpisResponse {
     const roiFiltered = DEMO_CLUB_ROI.filter((c) => {
       if (query.season && c.season !== query.season) return false;
