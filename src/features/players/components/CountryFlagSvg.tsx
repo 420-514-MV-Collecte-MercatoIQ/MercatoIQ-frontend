@@ -105,6 +105,23 @@ export function CountryFlagSvg({
             <circle cx={width / 2} cy={height / 2} r={1.6} fill="#f6b40e" />
           </>
         );
+      case 'norway':
+        return (
+          <>
+            <rect x={0} y={0} width={width} height={height} fill="#ba0c2f" />
+            <rect x={width * 0.28} y={0} width={width * 0.2} height={height} fill="#ffffff" />
+            <rect x={0} y={height * 0.34} width={width} height={height * 0.32} fill="#ffffff" />
+            <rect x={width * 0.33} y={0} width={width * 0.1} height={height} fill="#00205b" />
+            <rect x={0} y={height * 0.42} width={width} height={height * 0.16} fill="#00205b" />
+          </>
+        );
+      case 'japan':
+        return (
+          <>
+            <rect x={0} y={0} width={width} height={height} fill="#ffffff" />
+            <circle cx={width / 2} cy={height / 2} r={height * 0.28} fill="#bc002d" />
+          </>
+        );
       default:
         return (
           <>

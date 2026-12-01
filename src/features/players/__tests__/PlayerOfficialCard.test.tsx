@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import '../../../i18n';
 import { DemoModeProvider } from '../../../shared/context/DemoModeContext';
@@ -8,7 +8,7 @@ import { buildPlayerScoutingProfile } from '../utils/playerScoutingProfile';
 import { PlayerOfficialCard } from '../components/PlayerOfficialCard';
 
 describe('PlayerOfficialCard', () => {
-  it('renders classic FUT shield SVG card, bio matrix, and PlayStyles without emoji clutter', () => {
+  it('renders integrated transparent PNG cutout inside FUT shield card with stats and PlayStyles', async () => {
     window.localStorage.setItem('mercatoiq_demo_mode', 'true');
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -33,7 +33,15 @@ describe('PlayerOfficialCard', () => {
     expect(screen.getByText('PAC')).toBeInTheDocument();
     expect(screen.getByText('Quick Step+')).toBeInTheDocument();
     expect(screen.getByText('Rapid+')).toBeInTheDocument();
-    expect(screen.getByText(/INF Clairefontaine/)).toBeInTheDocument();
+
+    await waitFor(() => {
+      const svgImages = Array.from(container.querySelectorAll('svg image'));
+      const hasTransparentCutout = svgImages.some((el) =>
+        (el.getAttribute('href') || '').includes('/player/cutout/'),
+      );
+      expect(hasTransparentCutout).toBe(true);
+    });
+
     expect(container.textContent).not.toContain('★');
   });
 });
