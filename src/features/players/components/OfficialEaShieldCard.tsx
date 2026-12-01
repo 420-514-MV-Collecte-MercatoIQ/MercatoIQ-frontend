@@ -124,9 +124,17 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <stop offset="100%" stopColor={palette.faceStops[2]} stopOpacity="0.98" />
           </linearGradient>
 
-          <clipPath id={`${uid}-portrait-square`}>
-            <rect x="96" y="48" width="132" height="148" rx="8" />
-          </clipPath>
+          <radialGradient id={`${uid}-portrait-vignette`} cx="50%" cy="44%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="48%" stopColor="#ffffff" stopOpacity="0.96" />
+            <stop offset="76%" stopColor="#ffffff" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
+
+          <mask id={`${uid}-portrait-mask`}>
+            <rect x="0" y="0" width="260" height="368" fill="#000000" />
+            <ellipse cx="162" cy="114" rx="54" ry="70" fill={`url(#${uid}-portrait-vignette)`} />
+          </mask>
 
           <clipPath id={`${uid}-inner-clip`}>
             <path d={INNER_SHIELD_PATH} />
@@ -169,15 +177,15 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <circle cx="0" cy="0" r="2" fillOpacity="0.55" />
           </g>
 
-          {/* Player Portrait in Crisp Square Frame on Upper-Right Side */}
-          <g clipPath={`url(#${uid}-portrait-square)`}>
+          {/* Seamless Feathered Player Portrait (No Box / No Border) */}
+          <g mask={`url(#${uid}-portrait-mask)`}>
             {portraitSrc && !portraitFailed ? (
               <image
                 href={portraitSrc}
-                x="96"
-                y="48"
-                width="132"
-                height="148"
+                x="94"
+                y="42"
+                width="136"
+                height="162"
                 preserveAspectRatio="xMidYMin slice"
                 onError={() => setPortraitFailed(true)}
               />
@@ -188,17 +196,6 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
               </g>
             )}
           </g>
-          <rect
-            x="96"
-            y="48"
-            width="132"
-            height="148"
-            rx="8"
-            fill="none"
-            stroke={palette.accentLine}
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
 
           {/* Lower Satin Wash */}
           <rect x="14" y="192" width="232" height="170" fill={`url(#${uid}-lower-wash)`} />
