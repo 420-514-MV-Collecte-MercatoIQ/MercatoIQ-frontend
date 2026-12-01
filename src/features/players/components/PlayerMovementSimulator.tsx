@@ -57,6 +57,199 @@ function interpolateKeyframe(keyframes: ReplayKeyframe[], currentTime: number): 
   return last;
 }
 
+function angleBetweenDeg(x1: number, y1: number, x2: number, y2: number): number {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  if (Math.hypot(dx, dy) < 0.01) return 0;
+  return (Math.atan2(dy, dx) * 180) / Math.PI;
+}
+
+function computeHeadingDeg(keyframes: ReplayKeyframe[], currentTime: number): number {
+  if (keyframes.length < 2) return 0;
+  for (let i = 0; i < keyframes.length - 1; i++) {
+    const a = keyframes[i];
+    const b = keyframes[i + 1];
+    if (currentTime <= b.t || i === keyframes.length - 2) {
+      return angleBetweenDeg(a.x, a.y, b.x, b.y);
+    }
+  }
+  return 0;
+}
+
+interface TopDownPlayerProps {
+  x: number;
+  y: number;
+  headingDeg: number;
+  jerseyColor: string;
+  trimColor: string;
+  hairColor: string;
+  skinColor: string;
+  label: string;
+  isTracked?: boolean;
+  isSprinting?: boolean;
+  stridePhase?: number;
+}
+
+function TopDownPlayer({
+  x,
+  y,
+  headingDeg,
+  jerseyColor,
+  trimColor,
+  hairColor,
+  skinColor,
+  label,
+  isTracked = false,
+  isSprinting = false,
+  stridePhase = 0,
+}: TopDownPlayerProps) {
+  const scale = isTracked ? 1.18 : 0.96;
+  const strideOffset = isTracked ? Math.sin(stridePhase) * 2.8 : 0;
+
+  return (
+    <g transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)})`}>
+      {/* Turf highlight ring & sprint vector for the tracked target */}
+      {isTracked && (
+        <>
+          <circle r="20" fill="#10b981" fillOpacity="0.16" />
+          <circle
+            r="16.5"
+            fill="none"
+            stroke="#5eead4"
+            strokeWidth="1.2"
+            strokeDasharray="4 3"
+            strokeOpacity="0.8"
+          />
+        </>
+      )}
+
+      {/* Ground shadow */}
+      <ellipse
+        cx="1.8"
+        cy="3.6"
+        rx={8.5 * scale}
+        ry={10.5 * scale}
+        fill="rgba(0, 0, 0, 0.38)"
+      />
+
+      {/* Oriented top-down body (facing +X at 0 deg) */}
+      <g transform={`rotate(${headingDeg.toFixed(1)}) scale(${scale})`}>
+        {isTracked && isSprinting && (
+          <path
+            d="M 11 -4 L 18 0 L 11 4"
+            fill="none"
+            stroke="#5eead4"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeOpacity="0.85"
+          />
+        )}
+
+        {/* Left & right boots */}
+        <ellipse
+          cx={3.2 + strideOffset}
+          cy="-4.2"
+          rx="3.3"
+          ry="1.7"
+          fill="#0f172a"
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="0.6"
+        />
+        <ellipse
+          cx={3.2 - strideOffset}
+          cy="4.2"
+          rx="3.3"
+          ry="1.7"
+          fill="#0f172a"
+          stroke="rgba(255,255,255,0.28)"
+          strokeWidth="0.6"
+        />
+
+        {/* Subtle forearms */}
+        <ellipse cx="1.2" cy="-9.2" rx="2.8" ry="1.8" fill={skinColor} />
+        <ellipse cx="1.2" cy="9.2" rx="2.8" ry="1.8" fill={skinColor} />
+
+        {/* Athletic shoulders & jersey torso */}
+        <rect
+          x="-5.2"
+          y="-9.2"
+          width="10.4"
+          height="18.4"
+          rx="5.2"
+          fill={jerseyColor}
+          stroke={trimColor}
+          strokeWidth="1.2"
+        />
+
+        {/* Shoulder / collar trim */}
+        <path
+          d="M -2.2 -8.2 L 1.8 -8.2 M -2.2 8.2 L 1.8 8.2"
+          stroke={trimColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+
+        {/* Head & hair from top-down angle */}
+        <circle cx="0.6" cy="0" r="4.1" fill={skinColor} stroke="rgba(15,23,42,0.45)" strokeWidth="0.7" />
+        <path
+          d="M -3.5 0 A 4.1 4.1 0 0 1 2.2 -3.8 A 3.4 3.4 0 0 0 2.2 3.8 A 4.1 4.1 0 0 1 -3.5 0 Z"
+          fill={hairColor}
+        />
+      </g>
+
+      {/* Crisp readable role / surname pill */}
+      {isTracked ? (
+        <g transform="translate(0, -24)">
+          <rect
+            x={-(label.length * 3.5 + 8)}
+            y="-8"
+            width={label.length * 7 + 16}
+            height="15"
+            rx="7.5"
+            fill="rgba(15, 23, 42, 0.9)"
+            stroke="#5eead4"
+            strokeWidth="1"
+          />
+          <text
+            x="0"
+            y="2.5"
+            textAnchor="middle"
+            fill="#f8fafc"
+            fontSize="9"
+            fontWeight="700"
+          >
+            {label}
+          </text>
+        </g>
+      ) : (
+        <g transform="translate(0, 15.5)">
+          <rect
+            x="-10.5"
+            y="-5.5"
+            width="21"
+            height="10.5"
+            rx="5"
+            fill="rgba(15, 23, 42, 0.78)"
+            stroke="rgba(255,255,255,0.18)"
+            strokeWidth="0.6"
+          />
+          <text
+            x="0"
+            y="2"
+            textAnchor="middle"
+            fill="#e2e8f0"
+            fontSize="6.5"
+            fontWeight="700"
+          >
+            {label}
+          </text>
+        </g>
+      )}
+    </g>
+  );
+}
+
 function buildPartialTrail(keyframes: ReplayKeyframe[], currentTime: number): string {
   if (keyframes.length === 0) return '';
   const pts: Array<[number, number]> = [];
@@ -123,6 +316,7 @@ export function PlayerMovementSimulator({
   if (!activeReplay) return null;
 
   const live = interpolateKeyframe(activeReplay.keyframes, currentTime);
+  const headingDeg = computeHeadingDeg(activeReplay.keyframes, currentTime);
   const trailPoints = buildPartialTrail(activeReplay.keyframes, currentTime);
   const playerPx = (live.x / 100) * PITCH_W;
   const playerPy = (live.y / 100) * PITCH_H;
@@ -286,91 +480,64 @@ export function PlayerMovementSimulator({
               {/* Teammates & Defenders Context Layer */}
               {showContextActors && (
                 <g>
-                  {activeReplay.teammates.map((tm) => (
-                    <g key={tm.id}>
-                      <circle
-                        cx={(tm.x / 100) * PITCH_W}
-                        cy={(tm.y / 100) * PITCH_H}
-                        r="8"
-                        fill="#1e293b"
-                        stroke="#94a3b8"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x={(tm.x / 100) * PITCH_W}
-                        y={(tm.y / 100) * PITCH_H + 3}
-                        textAnchor="middle"
-                        fill="#e2e8f0"
-                        fontSize="7"
-                        fontWeight="700"
-                      >
-                        {tm.role}
-                      </text>
-                    </g>
+                  {activeReplay.teammates.map((tm, idx) => (
+                    <TopDownPlayer
+                      key={tm.id}
+                      x={(tm.x / 100) * PITCH_W}
+                      y={(tm.y / 100) * PITCH_H}
+                      headingDeg={angleBetweenDeg(tm.x, tm.y, live.ballX, live.ballY)}
+                      jerseyColor="#1d4ed8"
+                      trimColor="#93c5fd"
+                      hairColor={idx % 2 === 0 ? '#1e293b' : '#451a03'}
+                      skinColor={idx % 2 === 0 ? '#e0ac69' : '#c68642'}
+                      label={tm.role}
+                    />
                   ))}
-                  {activeReplay.defenders.map((df) => (
-                    <g key={df.id}>
-                      <circle
-                        cx={(df.x / 100) * PITCH_W}
-                        cy={(df.y / 100) * PITCH_H}
-                        r="8"
-                        fill="#4c1d24"
-                        stroke="#fb7185"
-                        strokeWidth="1.5"
-                      />
-                      <text
-                        x={(df.x / 100) * PITCH_W}
-                        y={(df.y / 100) * PITCH_H + 3}
-                        textAnchor="middle"
-                        fill="#ffe4e6"
-                        fontSize="7"
-                        fontWeight="700"
-                      >
-                        {df.role}
-                      </text>
-                    </g>
+                  {activeReplay.defenders.map((df, idx) => (
+                    <TopDownPlayer
+                      key={df.id}
+                      x={(df.x / 100) * PITCH_W}
+                      y={(df.y / 100) * PITCH_H}
+                      headingDeg={angleBetweenDeg(df.x, df.y, live.ballX, live.ballY)}
+                      jerseyColor="#be123c"
+                      trimColor="#fda4af"
+                      hairColor={idx % 2 === 0 ? '#0f172a' : '#78350f'}
+                      skinColor={idx % 2 === 0 ? '#f1c27d' : '#8d5524'}
+                      label={df.role}
+                    />
                   ))}
                 </g>
               )}
 
-              {/* Ball Marker */}
-              <circle
-                cx={ballPx}
-                cy={ballPy}
-                r="5.5"
-                fill="#ffffff"
-                stroke="#0f172a"
-                strokeWidth="1.8"
-              />
+              {/* Realistic Football Marker */}
+              <g transform={`translate(${ballPx.toFixed(1)}, ${ballPy.toFixed(1)})`}>
+                <ellipse cx="1.5" cy="2.5" rx="5.5" ry="4.5" fill="rgba(0,0,0,0.4)" />
+                <circle r="5.5" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.2" />
+                <polygon
+                  points="0,-2.3 2.2,-0.7 1.4,1.9 -1.4,1.9 -2.2,-0.7"
+                  fill="#0f172a"
+                />
+                <line x1="0" y1="-2.3" x2="0" y2="-5.2" stroke="#0f172a" strokeWidth="0.9" />
+                <line x1="2.2" y1="-0.7" x2="4.9" y2="-1.6" stroke="#0f172a" strokeWidth="0.9" />
+                <line x1="-2.2" y1="-0.7" x2="-4.9" y2="-1.6" stroke="#0f172a" strokeWidth="0.9" />
+                <line x1="1.4" y1="1.9" x2="3.2" y2="4.4" stroke="#0f172a" strokeWidth="0.9" />
+                <line x1="-1.4" y1="1.9" x2="-3.2" y2="4.4" stroke="#0f172a" strokeWidth="0.9" />
+              </g>
 
               {/* Active Tracked Player Top-Down Marker */}
-              <g>
-                <circle
-                  cx={playerPx}
-                  cy={playerPy}
-                  r="18"
-                  fill="#5eead4"
-                  fillOpacity="0.22"
-                />
-                <circle
-                  cx={playerPx}
-                  cy={playerPy}
-                  r="10.5"
-                  fill="#5eead4"
-                  stroke="#0f172a"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x={playerPx}
-                  y={playerPy - 15}
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="10"
-                  fontWeight="700"
-                >
-                  {player.player_name.split(' ').slice(-1)[0]}
-                </text>
-              </g>
+              <TopDownPlayer
+                x={playerPx}
+                y={playerPy}
+                headingDeg={headingDeg}
+                jerseyColor="#10b981"
+                trimColor="#a7f3d0"
+                hairColor="#0f172a"
+                skinColor="#c68642"
+                label={player.player_name.split(' ').slice(-1)[0]}
+                isTracked
+                isSprinting={live.speedKmh >= 24}
+                stridePhase={currentTime * 11}
+              />
             </svg>
           </div>
 
