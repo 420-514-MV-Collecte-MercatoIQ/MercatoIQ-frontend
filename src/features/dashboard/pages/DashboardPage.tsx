@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Activity,
@@ -7,14 +6,12 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { Card, CardHeader } from '../../../shared/components/ui/Card';
 import { StatCard } from '../../../shared/components/ui/StatCard';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { PageHeader } from '../../../shared/components/ui/PageHeader';
 import { ApiErrorBanner } from '../../../shared/components/ui/StateFeedback';
 import { KpiGridSkeleton } from '../../../shared/components/ui/Loaders';
 import { StripedBarChart } from '../../../shared/components/charts/StripedBarChart';
-import { StripedProgressBar } from '../../../shared/components/charts/StripedProgressBar';
 import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
 import {
   deduplicateByKey,
@@ -23,17 +20,11 @@ import {
   formatCompactNumber,
   formatCompactRoiTick,
   formatDate,
-  formatPer90,
-  formatRatio,
   formatRoiPercent,
   formatShortClubName,
   formatSignedDelta,
   normalizeRoiPercent,
 } from '../../../shared/utils/formatters';
-import {
-  AnalyticsFilterBar,
-  type AnalyticsFiltersState,
-} from '../../analytics/components/AnalyticsFilterBar';
 import {
   useClubRoiByLeagueQueries,
   useKpisQuery,
@@ -41,46 +32,25 @@ import {
   useSuperSubsQuery,
 } from '../../analytics/hooks/useAnalyticsQueries';
 import { LeagueChartsGrid } from '../../analytics/components/LeagueChartsGrid';
+import { ClubExplorerSection } from '../components/ClubExplorerSection';
 import { DashboardPreviewCards } from '../components/DashboardPreviewCards';
-import { ExplorerCommandBar } from '../components/ExplorerCommandBar';
 
 export function DashboardPage() {
   const { t, i18n } = useTranslation();
   useDocumentTitle(t('dashboard.title'));
   const lang = i18n.language;
 
-  const [filters, setFilters] = useState<AnalyticsFiltersState>({});
-
-  const kpisQuery = useKpisQuery(filters);
-  const clubRoiByLeague = useClubRoiByLeagueQueries(
-    { season: filters.season, club_id: filters.club_id },
-    5,
-  );
-  const scoutingQuery = useScoutingU23Query({ ...filters, page: 1, limit: 4 });
-  const superSubsQuery = useSuperSubsQuery({ ...filters, page: 1, limit: 4 });
+  const kpisQuery = useKpisQuery({});
+  const clubRoiByLeague = useClubRoiByLeagueQueries({}, 5);
+  const scoutingQuery = useScoutingU23Query({ page: 1, limit: 4 });
+  const superSubsQuery = useSuperSubsQuery({ page: 1, limit: 4 });
 
   const kpis = kpisQuery.data;
   const scoutingRows = scoutingQuery.data?.data ?? [];
   const subRows = superSubsQuery.data?.data ?? [];
 
-  const visibleLeagueRoiRows = clubRoiByLeague.flatMap((entry) =>
-    !filters.competition_id || entry.league.id === filters.competition_id ? entry.data : [],
-  );
-  const totalFeesSample = visibleLeagueRoiRows.reduce(
-    (acc, r) => acc + (r.total_fees_paid_eur || 0),
-    0,
-  );
-  const totalGainSample = visibleLeagueRoiRows.reduce(
-    (acc, r) => acc + (r.total_value_gain_eur || 0),
-    0,
-  );
-  const avgUndervalue =
-    scoutingRows.length > 0
-      ? scoutingRows.reduce((acc, r) => acc + r.undervalue_ratio, 0) / scoutingRows.length
-      : null;
-
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title={t('dashboard.title')}
         subtitle={t('dashboard.subtitle')}
@@ -95,7 +65,7 @@ export function DashboardPage() {
         }
       />
 
-      <AnalyticsFilterBar filters={filters} onChange={setFilters} showClubId={false} />
+      <ClubExplorerSection />
 
       {kpisQuery.isError && (
         <ApiErrorBanner error={kpisQuery.error} onRetry={() => void kpisQuery.refetch()} />
@@ -147,13 +117,9 @@ export function DashboardPage() {
         title={t('analytics.fixedLeagueRoiTitle')}
         subtitle={t('analytics.fixedLeagueRoiSubtitle')}
         series={clubRoiByLeague}
-        selectedLeague={filters.competition_id}
-        onSelectLeague={(competition_id) => setFilters((prev) => ({ ...prev, competition_id }))}
         chartHeight={235}
         renderChart={(items) => {
-          const chartItems = filters.season
-            ? items
-            : deduplicateByKey(items, (c) => c.club_id);
+          const chartItems = deduplicateByKey(items, (c) => c.club_id);
           return (
             <StripedBarChart
               data={disambiguateChartLabels(
@@ -183,58 +149,6 @@ export function DashboardPage() {
           );
         }}
       />
-
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <Card className="min-w-0 xl:col-span-7 flex flex-col justify-center">
-          <ExplorerCommandBar />
-        </Card>
-
-        <Card className="min-w-0 xl:col-span-5 flex flex-col justify-between gap-6">
-          <div>
-            <CardHeader
-              kicker="SNAPSHOT"
-              title={t('dashboard.volumeCardTitle')}
-              subtitle={t('dashboard.volumeCardSubtitle')}
-            />
-            <div className="space-y-1">
-              <span className="text-xs text-[var(--text-muted)] uppercase tracking-wider font-semibold">
-                {t('dashboard.valueGain')}
-              </span>
-              <div className="font-display text-4xl sm:text-5xl font-extrabold text-[var(--text-primary)] tabular-nums">
-                {formatCompactEur(totalGainSample, lang)}
-              </div>
-              <p className="text-xs text-[var(--text-secondary)]">
-                {t('dashboard.feesPaid')}: {formatCompactEur(totalFeesSample, lang)}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <StripedProgressBar
-              label={t('dashboard.avgUndervalue')}
-              valueLabel={formatRatio(avgUndervalue, 'x', lang)}
-              percentage={avgUndervalue ? Math.min(100, avgUndervalue * 45) : 15}
-              tone="positive"
-            />
-            <StripedProgressBar
-              label={t('dashboard.topSuperSubScore')}
-              valueLabel={formatPer90(subRows[0]?.super_sub_score, lang)}
-              percentage={subRows[0]?.super_sub_score ? Math.min(100, subRows[0].super_sub_score) : 15}
-              tone="primary"
-            />
-            <StripedProgressBar
-              label={t('dashboard.topUclPlayer')}
-              valueLabel={
-                kpis?.top_ucl_step_up_player
-                  ? `${formatSignedDelta(kpis.top_ucl_step_up_player.goals_per_90_delta, lang)} G/90`
-                  : '—'
-              }
-              percentage={72}
-              tone="secondary"
-            />
-          </div>
-        </Card>
-      </div>
 
       <DashboardPreviewCards
         scoutingRows={scoutingRows}

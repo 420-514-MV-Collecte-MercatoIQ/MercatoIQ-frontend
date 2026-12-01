@@ -116,6 +116,7 @@ export function StripedBarChart({
           />
           <Bar
             dataKey="value"
+            isAnimationActive={false}
             radius={[12, 12, 6, 6]}
             maxBarSize={44}
             minPointSize={3}

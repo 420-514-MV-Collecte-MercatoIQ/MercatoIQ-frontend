@@ -5,6 +5,7 @@ import { AppShell } from '../shared/components/layout/AppShell';
 import { ScrollToTop } from '../shared/components/layout/ScrollToTop';
 import { Card } from '../shared/components/ui/Card';
 import { Button } from '../shared/components/ui/Button';
+import { CookieConsentBanner } from '../shared/components/ui/CookieConsentBanner';
 import { PageLoader, TopProgressBar } from '../shared/components/ui/Loaders';
 import { GuestRoute, ProtectedRoute } from '../features/auth/components/RouteGuards';
 
@@ -146,6 +147,7 @@ export function AppRouter() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      <CookieConsentBanner />
     </BrowserRouter>
   );
 }

@@ -52,10 +52,7 @@ export function ClubRoiPage() {
     limit,
   });
 
-  const clubRoiByLeague = useClubRoiByLeagueQueries(
-    { season: filters.season, club_id: filters.club_id },
-    5,
-  );
+  const clubRoiByLeague = useClubRoiByLeagueQueries({}, 5);
 
   const rows = query.data?.data ?? [];
 
@@ -183,26 +180,14 @@ export function ClubRoiPage() {
         }
       />
 
-      <AnalyticsFilterBar
-        filters={filters}
-        onChange={handleFilterChange}
-        showPosition={false}
-      />
-
-      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
-
       <LeagueChartsGrid
         kicker={t('analytics.kickers.q1')}
         title={t('analytics.fixedLeagueRoiTitle')}
         subtitle={t('analytics.fixedLeagueRoiSubtitle')}
         series={clubRoiByLeague}
-        selectedLeague={filters.competition_id}
-        onSelectLeague={(competition_id) => handleFilterChange({ ...filters, competition_id })}
         chartHeight={240}
         renderChart={(items) => {
-          const chartItems = filters.season
-            ? items
-            : deduplicateByKey(items, (c) => c.club_id);
+          const chartItems = deduplicateByKey(items, (c) => c.club_id);
           return (
             <StripedBarChart
               data={disambiguateChartLabels(
@@ -230,6 +215,14 @@ export function ClubRoiPage() {
           );
         }}
       />
+
+      <AnalyticsFilterBar
+        filters={filters}
+        onChange={handleFilterChange}
+        showPosition={false}
+      />
+
+      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
 
       <Card>
         <DataTable

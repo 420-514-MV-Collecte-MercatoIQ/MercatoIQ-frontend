@@ -22,6 +22,7 @@ import { POSITIONS } from '../../../shared/types/constants';
 import type { ClubOption, SilverPlayer } from '../../../shared/types/domain.types';
 import { exportToCsv } from '../../../shared/utils/exportCsv';
 import { formatCompactEur } from '../../../shared/utils/formatters';
+import { PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerFormModal } from '../components/PlayerFormModal';
 import {
   useDeletePlayerMutation,
@@ -110,9 +111,10 @@ export function PlayersPage() {
         <Link
           to={`/players/${p.player_id}`}
           onClick={(e) => e.stopPropagation()}
-          className="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+          className="inline-flex items-center gap-2.5 font-semibold text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
         >
-          {p.player_name}
+          <PlayerAvatar playerId={p.player_id} playerName={p.player_name} size="sm" />
+          <span>{p.player_name}</span>
         </Link>
       ),
     },

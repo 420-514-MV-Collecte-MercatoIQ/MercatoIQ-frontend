@@ -11,32 +11,32 @@ export function PublicNavbar() {
   const { isAuthenticated } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/85 backdrop-blur-md border-b border-[var(--border-subtle)]">
+    <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/75 backdrop-blur-xl border-b border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <BrandLogo to="/" />
 
-        <nav className="hidden md:flex items-center gap-1 rounded-full px-2 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
+        <nav className="hidden md:flex items-center gap-7">
           <Link
             to="/dashboard"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {t('nav.overview')}
           </Link>
           <Link
             to="/about"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {t('nav.about')}
           </Link>
           <Link
             to="/players"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {t('nav.players')}
           </Link>
           <Link
             to="/contact"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {t('nav.contact')}
           </Link>
@@ -48,13 +48,13 @@ export function PublicNavbar() {
           {!isAuthenticated && (
             <Link
               to="/login"
-              className="hidden sm:inline-flex text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-3 py-2"
+              className="hidden sm:inline-flex text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-3 py-2 transition-colors"
             >
               {t('common.signIn')}
             </Link>
           )}
           <Link to="/dashboard">
-            <Button size="sm" variant="primary">
+            <Button size="sm" variant="primary" className="rounded-xl">
               {t('nav.openApp')}
             </Button>
           </Link>

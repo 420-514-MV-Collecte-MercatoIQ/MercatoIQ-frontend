@@ -60,10 +60,7 @@ export function UclVsDomesticPage() {
     limit,
   });
 
-  const uclByLeague = useUclVsDomesticByLeagueQueries(
-    { season: filters.season, position: filters.position, club_id: filters.club_id },
-    6,
-  );
+  const uclByLeague = useUclVsDomesticByLeagueQueries({}, 6);
 
   const rows = query.data?.data ?? [];
 
@@ -182,27 +179,11 @@ export function UclVsDomesticPage() {
         }
       />
 
-      <AnalyticsFilterBar
-        filters={filters}
-        domesticOnly
-        onChange={(next) => {
-          setFilters(next);
-          resetPage();
-        }}
-      />
-
-      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
-
       <LeagueChartsGrid
         kicker={t('analytics.kickers.q3')}
         title={t('analytics.fixedLeagueUclTitle')}
         subtitle={t('analytics.fixedLeagueUclSubtitle')}
         series={uclByLeague}
-        selectedLeague={filters.competition_id}
-        onSelectLeague={(competition_id) => {
-          setFilters((prev) => ({ ...prev, competition_id }));
-          resetPage();
-        }}
         chartHeight={240}
         renderChart={(items) => {
           const pts = disambiguateChartLabels(
@@ -264,7 +245,13 @@ export function UclVsDomesticPage() {
                       );
                     }}
                   />
-                  <Bar dataKey="delta" maxBarSize={44} minPointSize={3} radius={[6, 6, 6, 6]}>
+                  <Bar
+                    dataKey="delta"
+                    isAnimationActive={false}
+                    maxBarSize={44}
+                    minPointSize={3}
+                    radius={[6, 6, 6, 6]}
+                  >
                     {pts.map((entry, idx) => (
                       <Cell
                         key={`${entry.fullName}-${idx}`}
@@ -278,6 +265,17 @@ export function UclVsDomesticPage() {
           );
         }}
       />
+
+      <AnalyticsFilterBar
+        filters={filters}
+        domesticOnly
+        onChange={(next) => {
+          setFilters(next);
+          resetPage();
+        }}
+      />
+
+      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
 
       <Card>
         <DataTable

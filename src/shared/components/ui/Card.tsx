@@ -17,7 +17,7 @@ export function Card({ children, className, padding = 'md' }: CardProps) {
           ? 'p-7'
           : 'p-5 sm:p-6';
 
-  return <div className={cn('surface-card rounded-3xl transition-colors', padClass, className)}>{children}</div>;
+  return <div className={cn('surface-card rounded-[24px] transition-all duration-200', padClass, className)}>{children}</div>;
 }
 
 interface CardHeaderProps {

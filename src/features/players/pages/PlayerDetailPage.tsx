@@ -17,6 +17,7 @@ import {
   formatDate,
 } from '../../../shared/utils/formatters';
 import { useTransfersQuery } from '../../transfers/hooks/useTransfersQueries';
+import { PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerFormModal } from '../components/PlayerFormModal';
 import { PlayerTransferHistory } from '../components/PlayerTransferHistory';
 import { PlayerValuationChart } from '../components/PlayerValuationChart';
@@ -125,21 +126,30 @@ export function PlayerDetailPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t('common.backToList')}
           </Link>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-bold tracking-tight">{player.player_name}</h1>
-            <Badge tone="neutral" className="font-mono-num">
-              #{player.player_id}
-            </Badge>
-            {player.position && (
-              <Badge tone="primary">
-                {t(`positions.${player.position}`, { defaultValue: player.position })}
-              </Badge>
-            )}
+          <div className="flex items-center gap-4">
+            <PlayerAvatar
+              playerId={player.player_id}
+              playerName={player.player_name}
+              size="lg"
+            />
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-3xl font-bold tracking-tight">{player.player_name}</h1>
+                <Badge tone="neutral" className="font-mono-num">
+                  #{player.player_id}
+                </Badge>
+                {player.position && (
+                  <Badge tone="primary">
+                    {t(`positions.${player.position}`, { defaultValue: player.position })}
+                  </Badge>
+                )}
+              </div>
+              <p className="text-sm text-[var(--text-secondary)]">
+                {[player.nationality, player.sub_position].filter(Boolean).join(' · ') ||
+                  t('common.unknown')}
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-[var(--text-secondary)]">
-            {[player.nationality, player.sub_position].filter(Boolean).join(' · ') ||
-              t('common.unknown')}
-          </p>
         </div>
 
         <div className="flex items-center gap-2">
