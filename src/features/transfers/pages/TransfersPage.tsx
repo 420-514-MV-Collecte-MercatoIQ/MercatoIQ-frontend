@@ -12,6 +12,7 @@ import { Pagination } from '../../../shared/components/ui/Pagination';
 import { ConfirmDialog } from '../../../shared/components/ui/Modal';
 import { ApiErrorBanner } from '../../../shared/components/ui/StateFeedback';
 import { useToast } from '../../../shared/context/ToastContext';
+import { useCanMutate } from '../../../shared/hooks/useCanMutate';
 import { useDebounce } from '../../../shared/hooks/useDebounce';
 import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
 import { usePagination } from '../../../shared/hooks/usePagination';
@@ -44,6 +45,7 @@ export function TransfersPage() {
   useDocumentTitle(t('transfers.title'));
   const lang = i18n.language;
   const { showToast } = useToast();
+  const { canMutate, isDemoMode } = useCanMutate();
 
   const [filters, setFilters] = useState<TransfersFiltersState>(INITIAL_FILTERS);
   const debouncedSearch = useDebounce(filters.clubSearch, 300);
@@ -197,27 +199,31 @@ export function TransfersPage() {
           >
             <Eye className="h-3.5 w-3.5" />
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="px-1.5"
-            onClick={() => {
-              setEditingTransfer(tr);
-              setFormOpen(true);
-            }}
-            aria-label={t('common.edit')}
-          >
-            <Pencil className="h-3.5 w-3.5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="px-1.5"
-            onClick={() => setDeletingTransfer(tr)}
-            aria-label={t('common.delete')}
-          >
-            <Trash2 className="h-3.5 w-3.5 text-[var(--accent-negative)]" />
-          </Button>
+          {canMutate && (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="px-1.5"
+                onClick={() => {
+                  setEditingTransfer(tr);
+                  setFormOpen(true);
+                }}
+                aria-label={t('common.edit')}
+              >
+                <Pencil className="h-3.5 w-3.5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="px-1.5"
+                onClick={() => setDeletingTransfer(tr)}
+                aria-label={t('common.delete')}
+              >
+                <Trash2 className="h-3.5 w-3.5 text-[var(--accent-negative)]" />
+              </Button>
+            </>
+          )}
         </div>
       ),
     },
@@ -238,15 +244,18 @@ export function TransfersPage() {
             >
               {t('common.exportCsv')}
             </Button>
-            <Button
-              leftIcon={<Plus className="h-4 w-4" />}
-              onClick={() => {
-                setEditingTransfer(null);
-                setFormOpen(true);
-              }}
-            >
-              {t('transfers.addTransfer')}
-            </Button>
+            {isDemoMode && <Badge tone="secondary">{t('common.demoMode')}</Badge>}
+            {canMutate && (
+              <Button
+                leftIcon={<Plus className="h-4 w-4" />}
+                onClick={() => {
+                  setEditingTransfer(null);
+                  setFormOpen(true);
+                }}
+              >
+                {t('transfers.addTransfer')}
+              </Button>
+            )}
           </>
         }
       />
