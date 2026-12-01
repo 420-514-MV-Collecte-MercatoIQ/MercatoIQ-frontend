@@ -124,16 +124,9 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <stop offset="100%" stopColor={palette.faceStops[2]} stopOpacity="0.98" />
           </linearGradient>
 
-          <radialGradient id={`${uid}-portrait-vignette`} cx="50%" cy="46%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.98" />
-            <stop offset="84%" stopColor="#ffffff" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </radialGradient>
-
-          <mask id={`${uid}-portrait-mask`}>
-            <ellipse cx="163" cy="126" rx="64" ry="82" fill={`url(#${uid}-portrait-vignette)`} />
-          </mask>
+          <clipPath id={`${uid}-portrait-square`}>
+            <rect x="96" y="48" width="132" height="148" rx="8" />
+          </clipPath>
 
           <clipPath id={`${uid}-inner-clip`}>
             <path d={INNER_SHIELD_PATH} />
@@ -176,25 +169,36 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <circle cx="0" cy="0" r="2" fillOpacity="0.55" />
           </g>
 
-          {/* Player Portrait on Upper-Right Side (Classic FUT Template) */}
-          <g mask={`url(#${uid}-portrait-mask)`}>
+          {/* Player Portrait in Crisp Square Frame on Upper-Right Side */}
+          <g clipPath={`url(#${uid}-portrait-square)`}>
             {portraitSrc && !portraitFailed ? (
               <image
                 href={portraitSrc}
                 x="96"
-                y="42"
-                width="134"
-                height="168"
+                y="48"
+                width="132"
+                height="148"
                 preserveAspectRatio="xMidYMin slice"
                 onError={() => setPortraitFailed(true)}
               />
             ) : (
-              <g transform="translate(163, 128)" fill={palette.accentLine} fillOpacity="0.18">
-                <circle cx="0" cy="-32" r="24" />
-                <path d="M -52 56 C -48 8, -26 -4, 0 -4 C 26 -4, 48 8, 52 56 Z" />
+              <g transform="translate(162, 124)" fill={palette.accentLine} fillOpacity="0.18">
+                <circle cx="0" cy="-28" r="22" />
+                <path d="M -46 52 C -42 8, -22 -4, 0 -4 C 22 -4, 42 8, 46 52 Z" />
               </g>
             )}
           </g>
+          <rect
+            x="96"
+            y="48"
+            width="132"
+            height="148"
+            rx="8"
+            fill="none"
+            stroke={palette.accentLine}
+            strokeOpacity="0.45"
+            strokeWidth="1"
+          />
 
           {/* Lower Satin Wash */}
           <rect x="14" y="192" width="232" height="170" fill={`url(#${uid}-lower-wash)`} />
