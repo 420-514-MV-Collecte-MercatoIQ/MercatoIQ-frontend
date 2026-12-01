@@ -1,14 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Activity,
-  Flame,
-  Gauge,
-  Pause,
-  Play,
-  RotateCcw,
-  Users,
-} from 'lucide-react';
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { Button } from '../../../shared/components/ui/Button';
 import { Card, CardHeader } from '../../../shared/components/ui/Card';
@@ -607,13 +599,12 @@ export function PlayerMovementSimulator({
                 aria-pressed={showHeatmap}
                 onClick={() => setShowHeatmap((v) => !v)}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer transition-colors',
+                  'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer transition-colors',
                   showHeatmap
-                    ? 'bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] border-[var(--accent-secondary)]/30'
+                    ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] border-transparent'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-subtle)]',
                 )}
               >
-                <Flame className="h-3 w-3" />
                 {t('movementSim.heatmap')}
               </button>
               <button
@@ -621,13 +612,12 @@ export function PlayerMovementSimulator({
                 aria-pressed={showContextActors}
                 onClick={() => setShowContextActors((v) => !v)}
                 className={cn(
-                  'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer transition-colors',
+                  'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border cursor-pointer transition-colors',
                   showContextActors
-                    ? 'bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] border-[var(--accent-primary)]/30'
+                    ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] border-transparent'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-subtle)]',
                 )}
               >
-                <Users className="h-3 w-3" />
                 {t('movementSim.tacticalShape')}
               </button>
             </div>
@@ -638,18 +628,16 @@ export function PlayerMovementSimulator({
         <div className="xl:col-span-4 space-y-4">
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-2xl bg-[var(--bg-surface-elevated)]/65 p-3.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
-                <Gauge className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-                <span>{t('movementSim.liveSpeed')}</span>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                {t('movementSim.liveSpeed')}
               </div>
               <div className="text-2xl font-bold font-mono-num text-[var(--text-primary)] mt-1">
                 {live.speedKmh.toFixed(1)} <span className="text-xs font-normal">km/h</span>
               </div>
             </div>
             <div className="rounded-2xl bg-[var(--bg-surface-elevated)]/65 p-3.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
-                <Activity className="h-3.5 w-3.5 text-[var(--accent-positive)]" />
-                <span>{t('movementSim.activeZone')}</span>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">
+                {t('movementSim.activeZone')}
               </div>
               <div className="text-xs font-bold text-[var(--text-primary)] mt-2 leading-snug">
                 {live.zone}

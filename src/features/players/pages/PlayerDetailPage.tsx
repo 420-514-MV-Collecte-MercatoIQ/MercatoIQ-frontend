@@ -1,24 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Building2, Calendar, MessageSquareText, Pencil, ShieldAlert, Trash2 } from 'lucide-react';
+import { ArrowLeft, MessageSquareText, Pencil, ShieldAlert, Trash2 } from 'lucide-react';
 import { getApiErrorMessage } from '../../../shared/api/httpClient';
 import { Card } from '../../../shared/components/ui/Card';
 import { Button } from '../../../shared/components/ui/Button';
 import { Badge } from '../../../shared/components/ui/Badge';
-import { StatCard } from '../../../shared/components/ui/StatCard';
 import { ConfirmDialog } from '../../../shared/components/ui/Modal';
 import { ApiErrorBanner, LoadingSkeleton } from '../../../shared/components/ui/StateFeedback';
 import { useToast } from '../../../shared/context/ToastContext';
 import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
-import {
-  calculateAge,
-  formatCompactEur,
-  formatDate,
-} from '../../../shared/utils/formatters';
 import { useScoutingCopilotOptional } from '../../copilot/context/ScoutingCopilotContext';
 import { useTransfersQuery } from '../../transfers/hooks/useTransfersQueries';
-import { PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerFormModal } from '../components/PlayerFormModal';
 import { PlayerMovementSimulator } from '../components/PlayerMovementSimulator';
 import { PlayerOfficialCard } from '../components/PlayerOfficialCard';
@@ -35,8 +28,7 @@ export function PlayerDetailPage() {
   const { id } = useParams();
   const playerId = Number(id);
   const isValidPlayerId = Number.isInteger(playerId) && playerId > 0;
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language;
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { showToast } = useToast();
   const copilot = useScoutingCopilotOptional();
@@ -119,13 +111,13 @@ export function PlayerDetailPage() {
     );
   }
 
-  const age = calculateAge(player.date_of_birth);
   const scoutingProfile = buildPlayerScoutingProfile(player);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-2">
+    <div className="space-y-5">
+      {/* Compact Page Title & Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="space-y-1.5">
           <Link
             to="/players"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -133,29 +125,25 @@ export function PlayerDetailPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t('common.backToList')}
           </Link>
-          <div className="flex items-center gap-4">
-            <PlayerAvatar
-              playerId={player.player_id}
-              playerName={player.player_name}
-              size="lg"
-            />
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-3xl font-bold tracking-tight">{player.player_name}</h1>
-                <Badge tone="neutral" className="font-mono-num">
-                  #{player.player_id}
+          <div className="space-y-0.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                {player.player_name}
+              </h1>
+              <Badge tone="neutral" className="font-mono-num">
+                #{player.player_id}
+              </Badge>
+              {player.position && (
+                <Badge tone="primary">
+                  {t(`positions.${player.position}`, { defaultValue: player.position })}
                 </Badge>
-                {player.position && (
-                  <Badge tone="primary">
-                    {t(`positions.${player.position}`, { defaultValue: player.position })}
-                  </Badge>
-                )}
-              </div>
-              <p className="text-sm text-[var(--text-secondary)]">
-                {[player.nationality, player.sub_position].filter(Boolean).join(' · ') ||
-                  t('common.unknown')}
-              </p>
+              )}
             </div>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
+              {[player.nationality, player.sub_position, scoutingProfile.bestSkill]
+                .filter(Boolean)
+                .join(' · ') || t('common.unknown')}
+            </p>
           </div>
         </div>
 
@@ -179,6 +167,7 @@ export function PlayerDetailPage() {
           )}
           <Button
             variant="secondary"
+            size="sm"
             leftIcon={<Pencil className="h-4 w-4" />}
             onClick={() => setEditOpen(true)}
           >
@@ -186,6 +175,7 @@ export function PlayerDetailPage() {
           </Button>
           <Button
             variant="danger"
+            size="sm"
             leftIcon={<Trash2 className="h-4 w-4" />}
             onClick={() => setDeleteOpen(true)}
           >
@@ -194,45 +184,16 @@ export function PlayerDetailPage() {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          label={t('players.columns.currentValue')}
-          value={formatCompactEur(player.current_market_value_eur, lang)}
-          sublabel={`${t('players.columns.highestValue')}: ${formatCompactEur(player.highest_market_value_eur, lang)}`}
-        />
-        <StatCard
-          label={t('players.columns.club')}
-          value={player.current_club?.club_name || '—'}
-          sublabel={
-            player.current_club?.contract_expiry
-              ? `${t('players.detail.contractUntil')} ${formatDate(player.current_club.contract_expiry, lang)}`
-              : undefined
-          }
-          icon={<Building2 className="h-4 w-4" />}
-        />
-        <StatCard
-          label={t('players.detail.age')}
-          value={age !== null ? t('players.detail.years', { count: age }) : '—'}
-          sublabel={player.date_of_birth ? formatDate(player.date_of_birth, lang) : undefined}
-          icon={<Calendar className="h-4 w-4" />}
-        />
-        <StatCard
-          label={t('players.detail.foot')}
-          value={player.foot ? player.foot.toUpperCase() : '—'}
-          sublabel={
-            player.height_cm
-              ? t('players.detail.heightUnit', { count: player.height_cm })
-              : undefined
-          }
-        />
-      </div>
-
+      {/* Unified Official Shield Card, Bio Matrix & PlayStyles */}
       <PlayerOfficialCard player={player} profile={scoutingProfile} />
 
+      {/* Top-Down 2D Match Movement Simulator */}
       <PlayerMovementSimulator player={player} profile={scoutingProfile} />
 
+      {/* Analytical Radar, Corridor Splits & 12-Metric Per-90 Telemetry */}
       <PlayerTacticalDossier player={player} profile={scoutingProfile} />
 
+      {/* Historical Market Valuations & Transfer Ledger */}
       <div className="grid xl:grid-cols-12 gap-5">
         <PlayerValuationChart valuations={player.market_valuations ?? []} />
         <PlayerTransferHistory

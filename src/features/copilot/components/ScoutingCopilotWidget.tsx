@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowUpRight,
-  Bot,
   Eraser,
   MessageSquareText,
   Send,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { cn } from '../../../shared/utils/formatters';
@@ -128,7 +126,7 @@ export function ScoutingCopilotWidget() {
           <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/70">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="h-8 w-8 rounded-full bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] flex items-center justify-center shrink-0">
-                <Bot className="h-4 w-4" />
+                <MessageSquareText className="h-4 w-4" />
               </div>
               <div className="min-w-0">
                 <h2 className="text-sm font-bold text-[var(--text-primary)] truncate">
@@ -174,7 +172,7 @@ export function ScoutingCopilotWidget() {
           {target && (
             <div className="px-4 py-2 bg-[var(--accent-primary-soft)]/50 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-primary)] truncate">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
                 <span className="truncate">
                   {t('copilot.focusedOn')}: {target.name}
                 </span>

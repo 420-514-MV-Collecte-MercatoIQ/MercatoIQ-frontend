@@ -8,7 +8,7 @@ import { buildPlayerScoutingProfile } from '../utils/playerScoutingProfile';
 import { PlayerOfficialCard } from '../components/PlayerOfficialCard';
 
 describe('PlayerOfficialCard', () => {
-  it('renders official player card ratings, alternate positions, and PlayStyles+', () => {
+  it('renders official EA shield SVG card, bio matrix, and PlayStyles without emoji clutter', () => {
     window.localStorage.setItem('mercatoiq_demo_mode', 'true');
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -16,7 +16,7 @@ describe('PlayerOfficialCard', () => {
     const mbappe = INITIAL_DEMO_PLAYERS[0];
     const profile = buildPlayerScoutingProfile(mbappe);
 
-    render(
+    const { container } = render(
       <QueryClientProvider client={client}>
         <DemoModeProvider>
           <PlayerOfficialCard player={mbappe} profile={profile} />
@@ -24,10 +24,14 @@ describe('PlayerOfficialCard', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByText('91 OVR · ST')).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Kylian Mbappé 91 ST' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('5 · 4')).toBeInTheDocument();
+    expect(screen.getByText('LW')).toBeInTheDocument();
     expect(screen.getByText('Quick Step+')).toBeInTheDocument();
     expect(screen.getByText('Rapid+')).toBeInTheDocument();
-    expect(screen.getByText('LW')).toBeInTheDocument();
-    expect(screen.getByText('5★')).toBeInTheDocument();
+    expect(screen.getByText(/INF Clairefontaine/)).toBeInTheDocument();
+    expect(container.textContent).not.toContain('★');
   });
 });
