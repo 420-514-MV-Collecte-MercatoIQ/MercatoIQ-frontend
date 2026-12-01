@@ -13,6 +13,7 @@ import {
   getPlayers,
   updatePlayer,
 } from '../api/playersApi';
+import { getPlayerCutoutUrl } from '../api/playerCutoutApi';
 
 export function usePlayersQuery(query: PlayerQueryParams) {
   const { isDemoMode } = useDemoMode();
@@ -39,6 +40,16 @@ export function usePlayerImageQuery(playerId: number, playerName?: string) {
     queryFn: () => getPlayerImage(playerId, playerName),
     enabled: Number.isFinite(playerId) && playerId > 0,
     staleTime: 10 * 60_000,
+    retry: false,
+  });
+}
+
+export function usePlayerCutoutQuery(playerId: number, playerName?: string) {
+  return useQuery({
+    queryKey: ['players', 'cutout', playerId, playerName ?? ''],
+    queryFn: () => getPlayerCutoutUrl(playerId, playerName),
+    enabled: Number.isFinite(playerId) && playerId > 0,
+    staleTime: 60 * 60_000,
     retry: false,
   });
 }

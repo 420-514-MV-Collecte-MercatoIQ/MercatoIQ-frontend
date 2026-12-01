@@ -68,6 +68,9 @@ const TransfersPage = lazy(() =>
 const SystemPage = lazy(() =>
   import('../features/system/pages/SystemPage').then((m) => ({ default: m.SystemPage })),
 );
+const EuropeMapPage = lazy(() =>
+  import('../features/europe-map/pages/EuropeMapPage').then((m) => ({ default: m.EuropeMapPage })),
+);
 
 function NotFoundPage() {
   const { t } = useTranslation();
@@ -118,6 +121,7 @@ export function AppRouter() {
 
           <Route element={<AppShell />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/europe-map" element={<EuropeMapPage />} />
             <Route path="/club-roi" element={<ClubRoiPage />} />
             <Route path="/scouting" element={<ScoutingU23Page />} />
             <Route path="/ucl-vs-domestic" element={<UclVsDomesticPage />} />
