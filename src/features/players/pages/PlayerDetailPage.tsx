@@ -21,6 +21,7 @@ import { useTransfersQuery } from '../../transfers/hooks/useTransfersQueries';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerFormModal } from '../components/PlayerFormModal';
 import { PlayerMovementSimulator } from '../components/PlayerMovementSimulator';
+import { PlayerOfficialCard } from '../components/PlayerOfficialCard';
 import { PlayerTacticalDossier } from '../components/PlayerTacticalDossier';
 import { PlayerTransferHistory } from '../components/PlayerTransferHistory';
 import { PlayerValuationChart } from '../components/PlayerValuationChart';
@@ -225,6 +226,8 @@ export function PlayerDetailPage() {
           }
         />
       </div>
+
+      <PlayerOfficialCard player={player} profile={scoutingProfile} />
 
       <PlayerMovementSimulator player={player} profile={scoutingProfile} />
 

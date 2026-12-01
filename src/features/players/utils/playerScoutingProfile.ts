@@ -68,6 +68,33 @@ export interface MatchFormPoint {
   keyAction: string;
 }
 
+export interface PlayerPlayStyle {
+  name: string;
+  nameFr: string;
+  tier: 'plus' | 'standard';
+  category: 'scoring' | 'passing' | 'ballControl' | 'defending' | 'physical';
+  descriptionEn: string;
+  descriptionFr: string;
+}
+
+export interface PlayerOfficialCardProfile {
+  overallRating: number;
+  tier: 'icon' | 'gold' | 'emerald';
+  positionCode: string;
+  alternatePositions: string[];
+  preferredFootCode: 'R' | 'L';
+  skillMovesStars: number;
+  faceStats: {
+    pac: number;
+    sho: number;
+    pas: number;
+    dri: number;
+    def: number;
+    phy: number;
+  };
+  playStyles: PlayerPlayStyle[];
+}
+
 export interface PlayerScoutingProfile {
   playerId: number;
   mostPlayedFormation: string;
@@ -86,6 +113,7 @@ export interface PlayerScoutingProfile {
   weakFootStars: number;
   topSprintKmh: number;
   distancePer90Km: number;
+  cardProfile: PlayerOfficialCardProfile;
   positioningZones: PositioningZoneShare[];
   percentiles: Array<{ axis: string; score: number }>;
   granularMetrics: GranularMetricItem[];
@@ -156,6 +184,57 @@ const CURATED_PROFILES: Record<number, Omit<PlayerScoutingProfile, 'playerId'>> 
     weakFootStars: 4,
     topSprintKmh: 36.4,
     distancePer90Km: 9.8,
+    cardProfile: {
+      overallRating: 91,
+      tier: 'icon',
+      positionCode: 'ST',
+      alternatePositions: ['LW', 'LM'],
+      preferredFootCode: 'R',
+      skillMovesStars: 5,
+      faceStats: { pac: 97, sho: 90, pas: 80, dri: 92, def: 36, phy: 78 },
+      playStyles: [
+        {
+          name: 'Quick Step+',
+          nameFr: 'Foulée Rapide+',
+          tier: 'plus',
+          category: 'physical',
+          descriptionEn: 'Explosive first-step acceleration from standing or jogging starts (36.4 km/h peak).',
+          descriptionFr: 'Accélération explosive sur les premiers mètres dès la prise de balle (pointe à 36,4 km/h).',
+        },
+        {
+          name: 'Rapid+',
+          nameFr: 'Rapide+',
+          tier: 'plus',
+          category: 'ballControl',
+          descriptionEn: 'Minimal touch-speed loss when knocking the ball into open half-space lanes.',
+          descriptionFr: 'Maintien maximal de la vitesse en conduite longue dans les demi-espaces.',
+        },
+        {
+          name: 'Finesse Shot',
+          nameFr: 'Tir en Finesse',
+          tier: 'standard',
+          category: 'scoring',
+          descriptionEn: 'High-curl side-foot finishing from Zone 14L into the far or near corner.',
+          descriptionFr: 'Frappes enroulées à fort effet depuis le demi-espace gauche.',
+        },
+        {
+          name: 'Trivela',
+          nameFr: 'Extérieur du Pied',
+          tier: 'standard',
+          category: 'passing',
+          descriptionEn: 'Outside-boot driven finishes and switches across the penalty area.',
+          descriptionFr: 'Frappes et renversements de l’extérieur du pied droit.',
+        },
+        {
+          name: 'Flair',
+          nameFr: 'Flair',
+          tier: 'standard',
+          category: 'ballControl',
+          descriptionEn: '5-star stepovers, elasticos, and improvised tight-angle touches.',
+          descriptionFr: 'Gestes techniques 5 étoiles et feintes de corps imprévisibles en 1c1.',
+        },
+      ],
+    },
     positioningZones: [
       { zone: 'Left Half-Space (Zone 14L)', sharePct: 41, actionsPer90: 18.4 },
       { zone: 'Left Touchline Corridor', sharePct: 24, actionsPer90: 11.2 },
@@ -281,6 +360,49 @@ const CURATED_PROFILES: Record<number, Omit<PlayerScoutingProfile, 'playerId'>> 
     weakFootStars: 4,
     topSprintKmh: 32.1,
     distancePer90Km: 12.2,
+    cardProfile: {
+      overallRating: 86,
+      tier: 'emerald',
+      positionCode: 'CM',
+      alternatePositions: ['CDM'],
+      preferredFootCode: 'R',
+      skillMovesStars: 4,
+      faceStats: { pac: 78, sho: 74, pas: 86, dri: 87, def: 83, phy: 84 },
+      playStyles: [
+        {
+          name: 'Press Proven+',
+          nameFr: 'Anti-Pressing+',
+          tier: 'plus',
+          category: 'ballControl',
+          descriptionEn: 'Shields the ball under 2–3 man pressure with 360° close-control turns.',
+          descriptionFr: 'Protection de balle d’élite sous pressing multiple avec pivots à 360°.',
+        },
+        {
+          name: 'Relentless+',
+          nameFr: 'Infatigable+',
+          tier: 'plus',
+          category: 'physical',
+          descriptionEn: 'Covers 12.2 km/90 while sustaining late-match counter-pressing intensity.',
+          descriptionFr: '12,2 km/90 avec une intensité de contre-pressing intacte en fin de match.',
+        },
+        {
+          name: 'Incisive Pass',
+          nameFr: 'Passe Incisive',
+          tier: 'standard',
+          category: 'passing',
+          descriptionEn: 'Disguised vertical through-balls splitting compact midfield blocks.',
+          descriptionFr: 'Passes verticales masquées cassant deux lignes adverses.',
+        },
+        {
+          name: 'Intercept',
+          nameFr: 'Interception',
+          tier: 'standard',
+          category: 'defending',
+          descriptionEn: 'Anticipates central passing lanes to trigger 5-second transitions.',
+          descriptionFr: 'Lecture anticipée des lignes de passe pour déclencher la transition.',
+        },
+      ],
+    },
     positioningZones: [
       { zone: 'Central Build-Up Engine (Zone 8)', sharePct: 44, actionsPer90: 36.5 },
       { zone: 'Right Half-Space Pocket', sharePct: 24, actionsPer90: 19.8 },
@@ -401,6 +523,49 @@ const CURATED_PROFILES: Record<number, Omit<PlayerScoutingProfile, 'playerId'>> 
     weakFootStars: 4,
     topSprintKmh: 33.4,
     distancePer90Km: 11.3,
+    cardProfile: {
+      overallRating: 90,
+      tier: 'gold',
+      positionCode: 'CAM',
+      alternatePositions: ['CM', 'CF'],
+      preferredFootCode: 'R',
+      skillMovesStars: 4,
+      faceStats: { pac: 82, sho: 87, pas: 85, dri: 90, def: 78, phy: 85 },
+      playStyles: [
+        {
+          name: 'Technical+',
+          nameFr: 'Technique+',
+          tier: 'plus',
+          category: 'ballControl',
+          descriptionEn: 'Controlled sprint-dribbling through crowded Zone 14 pockets.',
+          descriptionFr: 'Conduite contrôlée à haute vitesse dans les petits espaces de la Zone 14.',
+        },
+        {
+          name: 'Relentless',
+          nameFr: 'Infatigable',
+          tier: 'standard',
+          category: 'physical',
+          descriptionEn: 'Box-to-box engine driving late 80+ minute penalty-box arrivals.',
+          descriptionFr: 'Volume box-to-box soutenant les projections tardives dans la surface.',
+        },
+        {
+          name: 'Power Shot',
+          nameFr: 'Frappe Puissante',
+          tier: 'standard',
+          category: 'scoring',
+          descriptionEn: 'Clean-strike edge-of-box finishing off delayed shadow runs.',
+          descriptionFr: 'Frappes lourdes à l’entrée de la surface sur appels en retrait.',
+        },
+        {
+          name: 'Slide Tackle',
+          nameFr: 'Tacle Glissé',
+          tier: 'standard',
+          category: 'defending',
+          descriptionEn: 'High-recovery duels in midfield transitions.',
+          descriptionFr: 'Duels et récupérations propres lors des transitions défensives.',
+        },
+      ],
+    },
     positioningZones: [
       { zone: 'Zone 14 / Attacking Pocket', sharePct: 37, actionsPer90: 21.6 },
       { zone: 'Left Mezzala Progression', sharePct: 29, actionsPer90: 17.2 },
@@ -558,6 +723,141 @@ function buildGenericProfile(player: SilverPlayer): PlayerScoutingProfile {
   const baseX = isDefender ? 34 : isAttacker ? 64 : 52;
   const baseY = player.foot === 'left' ? 24 : 66;
 
+  const valueM = (player.current_market_value_eur ?? 25_000_000) / 1_000_000;
+  const ovr = Math.min(91, Math.max(76, Math.round(77 + Math.min(12, valueM / 11) + seed * 3)));
+  const positionCode = isKeeper ? 'GK' : isDefender ? 'CB' : isAttacker ? 'ST' : 'CM';
+  const alternatePositions = isKeeper
+    ? []
+    : isDefender
+      ? ['LB', 'CDM']
+      : isAttacker
+        ? ['LW', 'RW']
+        : ['CAM', 'CDM'];
+
+  const cardProfile: PlayerOfficialCardProfile = {
+    overallRating: ovr,
+    tier: ovr >= 88 ? 'gold' : ovr >= 83 ? 'emerald' : 'gold',
+    positionCode,
+    alternatePositions,
+    preferredFootCode: player.foot === 'left' ? 'L' : 'R',
+    skillMovesStars: isAttacker ? 4 : isKeeper ? 1 : 3,
+    faceStats: isKeeper
+      ? {
+          pac: Math.round(78 + seed * 10),
+          sho: Math.round(76 + seed * 10),
+          pas: Math.round(79 + seed * 10),
+          dri: Math.round(80 + seed * 10),
+          def: Math.round(48 + seed * 10),
+          phy: Math.round(80 + seed * 9),
+        }
+      : isDefender
+        ? {
+            pac: Math.round(74 + seed * 12),
+            sho: Math.round(46 + seed * 14),
+            pas: Math.round(72 + seed * 13),
+            dri: Math.round(69 + seed * 13),
+            def: Math.round(81 + seed * 10),
+            phy: Math.round(80 + seed * 10),
+          }
+        : isAttacker
+          ? {
+              pac: Math.round(83 + seed * 11),
+              sho: Math.round(80 + seed * 10),
+              pas: Math.round(74 + seed * 11),
+              dri: Math.round(82 + seed * 10),
+              def: Math.round(38 + seed * 14),
+              phy: Math.round(72 + seed * 12),
+            }
+          : {
+              pac: Math.round(73 + seed * 12),
+              sho: Math.round(72 + seed * 12),
+              pas: Math.round(81 + seed * 10),
+              dri: Math.round(80 + seed * 10),
+              def: Math.round(73 + seed * 12),
+              phy: Math.round(77 + seed * 11),
+            },
+    playStyles: isDefender
+      ? [
+          {
+            name: 'Intercept+',
+            nameFr: 'Interception+',
+            tier: 'plus',
+            category: 'defending',
+            descriptionEn: 'Proactive lane-reading and clean first-touch recovery interceptions.',
+            descriptionFr: 'Lecture anticipée des lignes de passe et interceptions propres.',
+          },
+          {
+            name: 'Bruiser',
+            nameFr: 'Impact Physique',
+            tier: 'standard',
+            category: 'physical',
+            descriptionEn: 'Strong shoulder-to-shoulder duel win rate in wide and central channels.',
+            descriptionFr: 'Supériorité dans les duels épaule contre épaule.',
+          },
+          {
+            name: 'Long Ball Pass',
+            nameFr: 'Longue Passe',
+            tier: 'standard',
+            category: 'passing',
+            descriptionEn: 'Accurate diagonal switches breaking the first pressing wave.',
+            descriptionFr: 'Renversements diagonaux précis par-dessus le premier rideau.',
+          },
+        ]
+      : isAttacker
+        ? [
+            {
+              name: 'Quick Step+',
+              nameFr: 'Foulée Rapide+',
+              tier: 'plus',
+              category: 'physical',
+              descriptionEn: 'Sharp acceleration bursts separating from defenders on the shoulder.',
+              descriptionFr: 'Démarrage fulgurant pour prendre le dos du défenseur.',
+            },
+            {
+              name: 'Finesse Shot',
+              nameFr: 'Tir en Finesse',
+              tier: 'standard',
+              category: 'scoring',
+              descriptionEn: 'Composed inside-foot placement from half-space cutbacks.',
+              descriptionFr: 'Finition placée de l’intérieur du pied depuis le demi-espace.',
+            },
+            {
+              name: 'Technical',
+              nameFr: 'Technique',
+              tier: 'standard',
+              category: 'ballControl',
+              descriptionEn: 'Tight ball manipulation when attacking 1v1 inside the box.',
+              descriptionFr: 'Conduite courte maîtrisée dans les petits espaces de la surface.',
+            },
+          ]
+        : [
+            {
+              name: 'Incisive Pass+',
+              nameFr: 'Passe Incisive+',
+              tier: 'plus',
+              category: 'passing',
+              descriptionEn: 'Line-breaking vertical passes into runners between the lines.',
+              descriptionFr: 'Passes verticales cassant les lignes vers les appels entre les lignes.',
+            },
+            {
+              name: 'Press Proven',
+              nameFr: 'Anti-Pressing',
+              tier: 'standard',
+              category: 'ballControl',
+              descriptionEn: 'Retains possession under high-PPDA midfield pressure.',
+              descriptionFr: 'Conservation sous pressing intense au cœur du jeu.',
+            },
+            {
+              name: 'Relentless',
+              nameFr: 'Infatigable',
+              tier: 'standard',
+              category: 'physical',
+              descriptionEn: 'Sustains two-way box-to-box coverage across 90 minutes.',
+              descriptionFr: 'Volume de courses constant sur les deux phases de jeu.',
+            },
+          ],
+  };
+
   return {
     playerId: player.player_id,
     mostPlayedFormation: formation,
@@ -581,6 +881,7 @@ function buildGenericProfile(player: SilverPlayer): PlayerScoutingProfile {
     weakFootStars: player.foot === 'both' ? 5 : 4,
     topSprintKmh: Number((31.2 + seed * 4.2).toFixed(1)),
     distancePer90Km: Number((10.1 + seed * 2.1).toFixed(1)),
+    cardProfile,
     positioningZones: [
       { zone: isDefender ? 'Deep Build-Up Left/Right' : 'Primary Half-Space', sharePct: 39, actionsPer90: 24.5 },
       { zone: 'Central Progression Channel', sharePct: 27, actionsPer90: 17.8 },
