@@ -16,7 +16,17 @@ import { Footer } from '../../../shared/components/layout/Footer';
 import { Button } from '../../../shared/components/ui/Button';
 import { Card } from '../../../shared/components/ui/Card';
 import { Badge } from '../../../shared/components/ui/Badge';
+import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
+
+const FEATURED_HERO_CLUBS = [
+  { club_id: 418, name: 'Real Madrid', code: 'ES1' },
+  { club_id: 11, name: 'Arsenal FC', code: 'GB1' },
+  { club_id: 583, name: 'Paris Saint-Germain', code: 'FR1' },
+  { club_id: 46, name: 'Inter Milan', code: 'IT1' },
+  { club_id: 27, name: 'FC Bayern Munich', code: 'L1' },
+  { club_id: 15, name: 'Bayer 04 Leverkusen', code: 'L1' },
+];
 
 export function LandingPage() {
   const { t } = useTranslation();
@@ -72,15 +82,15 @@ export function LandingPage() {
       <PublicNavbar />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
-        {/* Wollo-inspired Editorial Hero Card */}
-        <section className="relative overflow-hidden rounded-[2.25rem] p-8 sm:p-14 bg-gradient-to-br from-[#4f22d8] via-[#2563eb] to-[#111317] text-white shadow-2xl">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#b8ff3b]/20 blur-3xl pointer-events-none" />
-          <div className="absolute -left-24 -bottom-24 h-80 w-80 rounded-full bg-[#ff8a00]/20 blur-3xl pointer-events-none" />
+        {/* Executive Hero Card */}
+        <section className="relative overflow-hidden rounded-3xl p-8 sm:p-14 bg-[#0f172a] border border-white/10 text-white shadow-2xl">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.28),transparent_55%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.12),transparent_55%)] pointer-events-none" />
 
           <div className="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-white/12 border border-white/20 text-xs font-semibold tracking-wide backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5 text-[#b8ff3b]" />
+              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-white/8 border border-white/15 text-xs font-semibold tracking-wide text-white/90">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 <span>{t('landing.badge')}</span>
               </div>
 
@@ -88,7 +98,7 @@ export function LandingPage() {
                 {t('landing.heroTitle')}
               </h1>
 
-              <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
                 {t('landing.heroSubtitle')}
               </p>
 
@@ -96,7 +106,7 @@ export function LandingPage() {
                 <Link to="/dashboard">
                   <Button
                     size="lg"
-                    className="!bg-white !text-[#111317] hover:!bg-white/90"
+                    className="!bg-white !text-[#0f172a] hover:!bg-slate-100"
                     rightIcon={<ArrowRight className="h-4 w-4" />}
                   >
                     {t('landing.ctaPrimary')}
@@ -106,8 +116,8 @@ export function LandingPage() {
                   size="lg"
                   variant="secondary"
                   onClick={handleTryDemo}
-                  className="!bg-[#b8ff3b] !text-[#090a0c] !border-transparent hover:!opacity-95"
-                  leftIcon={<Sparkles className="h-4 w-4" />}
+                  className="!bg-white/10 !text-white !border-white/20 hover:!bg-white/15"
+                  leftIcon={<Sparkles className="h-4 w-4 text-emerald-400" />}
                 >
                   {t('landing.ctaDemo')}
                 </Button>
@@ -115,7 +125,7 @@ export function LandingPage() {
                   <Button
                     size="lg"
                     variant="ghost"
-                    className="!text-white hover:!bg-white/10"
+                    className="!text-slate-300 hover:!text-white hover:!bg-white/10"
                   >
                     {t('landing.ctaSecondary')}
                   </Button>
@@ -123,52 +133,59 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Right Interactive Snapshot Preview */}
+            {/* Right Club Coverage & Intelligence Preview */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-[#090a0c]/75 border border-white/15 backdrop-blur-xl p-6 space-y-5 shadow-2xl">
+              <div className="rounded-2xl bg-[#161e31]/90 border border-white/10 backdrop-blur-xl p-6 space-y-5 shadow-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-xs uppercase tracking-[0.14em] text-white/60">
-                    GOLD INTELLIGENCE SNAPSHOT
+                  <span className="font-display text-xs uppercase tracking-[0.14em] text-slate-400">
+                    GOLD INTELLIGENCE COVERAGE
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b8ff3b]">
-                    <span className="h-2 w-2 rounded-full bg-[#b8ff3b]" />
-                    2012–2026
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 font-mono-num">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    2012–2025
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-white/6 p-4 border border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-white/60">
+                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       {t('dashboard.appearancesAnalyzed')}
                     </div>
                     <div className="font-display text-3xl font-bold mt-1 tabular-nums">48.6K</div>
                   </div>
-                  <div className="rounded-2xl bg-white/6 p-4 border border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-white/60">
+                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       {t('dashboard.topRoiClub')}
                     </div>
-                    <div className="font-display text-3xl font-bold text-[#b8ff3b] mt-1 tabular-nums">
+                    <div className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
                       +182%
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-2.5">
-                  {[
-                    { label: 'Q1 · Club ROI', pct: 88, color: 'bg-[#b8ff3b]' },
-                    { label: 'Q2 · U23 ML Fair Value', pct: 76, color: 'bg-[#60a5fa]' },
-                    { label: 'Q3 · UCL Step-Up Delta', pct: 68, color: 'bg-[#ff8a00]' },
-                  ].map((bar) => (
-                    <div key={bar.label} className="space-y-1">
-                      <div className="flex justify-between text-xs text-white/80">
-                        <span>{bar.label}</span>
-                        <span className="font-mono-num">{bar.pct}%</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div className={`h-full rounded-full ${bar.color}`} style={{ width: `${bar.pct}%` }} />
-                      </div>
-                    </div>
-                  ))}
+                <div className="space-y-2.5 pt-1">
+                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    {t('clubExplorer.kicker')}
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {FEATURED_HERO_CLUBS.map((club) => (
+                      <Link
+                        key={club.club_id}
+                        to="/dashboard"
+                        className="flex flex-col items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 p-2.5 transition-colors"
+                      >
+                        <ClubCrest
+                          clubId={club.club_id}
+                          clubName={club.name}
+                          size="sm"
+                          className="!bg-white/10 !border-white/15"
+                        />
+                        <span className="text-[11px] font-medium text-slate-200 truncate max-w-full">
+                          {club.name.split(' ')[0]}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

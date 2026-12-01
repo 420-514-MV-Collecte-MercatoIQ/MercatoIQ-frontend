@@ -57,10 +57,7 @@ export function ScoutingU23Page() {
     limit,
   });
 
-  const scoutingByLeague = useScoutingU23ByLeagueQueries(
-    { season: filters.season, position: filters.position, club_id: filters.club_id },
-    8,
-  );
+  const scoutingByLeague = useScoutingU23ByLeagueQueries({}, 8);
 
   const rows = query.data?.data ?? [];
 
@@ -186,26 +183,11 @@ export function ScoutingU23Page() {
         }
       />
 
-      <AnalyticsFilterBar
-        filters={filters}
-        onChange={(next) => {
-          setFilters(next);
-          resetPage();
-        }}
-      />
-
-      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
-
       <LeagueChartsGrid
         kicker={t('analytics.kickers.q2')}
         title={t('analytics.fixedLeagueScoutingTitle')}
         subtitle={t('analytics.fixedLeagueScoutingSubtitle')}
         series={scoutingByLeague}
-        selectedLeague={filters.competition_id}
-        onSelectLeague={(competition_id) => {
-          setFilters((prev) => ({ ...prev, competition_id }));
-          resetPage();
-        }}
         chartHeight={220}
         renderChart={(items) => {
           const pts = items.map((p) => ({
@@ -259,13 +241,23 @@ export function ScoutingU23Page() {
                       );
                     }}
                   />
-                  <Scatter data={pts} fill="var(--accent-primary)" />
+                  <Scatter isAnimationActive={false} data={pts} fill="var(--accent-primary)" />
                 </ScatterChart>
               </ResponsiveContainer>
             </div>
           );
         }}
       />
+
+      <AnalyticsFilterBar
+        filters={filters}
+        onChange={(next) => {
+          setFilters(next);
+          resetPage();
+        }}
+      />
+
+      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
 
       <Card>
         <DataTable

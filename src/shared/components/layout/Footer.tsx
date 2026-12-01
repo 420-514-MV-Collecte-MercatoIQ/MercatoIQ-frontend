@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useCookieConsent } from '../../context/CookieConsentContext';
 import { BrandLogo } from './BrandLogo';
 import { LanguageToggle } from '../ui/LanguageToggle';
 
 export function Footer({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation();
+  const { openPreferences } = useCookieConsent();
   const year = new Date().getFullYear();
 
   if (compact) {
     return (
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-4 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <span>
             © {year} MercatoIQ · {t('footer.rights')}
           </span>
@@ -27,6 +29,13 @@ export function Footer({ compact = false }: { compact?: boolean }) {
             <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">
               {t('legal.termsTitle')}
             </Link>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              {t('cookies.footerLink')}
+            </button>
           </div>
         </div>
       </footer>
@@ -128,6 +137,15 @@ export function Footer({ compact = false }: { compact?: boolean }) {
                 <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">
                   {t('legal.termsTitle')}
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openPreferences}
+                  className="hover:text-[var(--text-primary)] transition-colors cursor-pointer text-left"
+                >
+                  {t('cookies.footerLink')}
+                </button>
               </li>
             </ul>
           </div>

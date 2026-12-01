@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '../shared/context/ThemeContext';
 import { DemoModeProvider } from '../shared/context/DemoModeContext';
+import { CookieConsentProvider } from '../shared/context/CookieConsentContext';
 import { ToastProvider } from '../shared/context/ToastContext';
 import { ErrorBoundary } from '../shared/components/ui/ErrorBoundary';
 import { isRetryableApiError } from '../shared/api/httpClient';
@@ -35,13 +36,15 @@ export function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <DemoModeProvider>
-            <ToastProvider>
-              <AuthProvider>
-                <AppRouter />
-              </AuthProvider>
-            </ToastProvider>
-          </DemoModeProvider>
+          <CookieConsentProvider>
+            <DemoModeProvider>
+              <ToastProvider>
+                <AuthProvider>
+                  <AppRouter />
+                </AuthProvider>
+              </ToastProvider>
+            </DemoModeProvider>
+          </CookieConsentProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </ErrorBoundary>

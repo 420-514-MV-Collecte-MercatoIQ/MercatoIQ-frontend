@@ -5,6 +5,7 @@ import { getApiErrorMessage } from '../../../shared/api/httpClient';
 import { Card, CardHeader } from '../../../shared/components/ui/Card';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { Button } from '../../../shared/components/ui/Button';
+import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { LoadingSkeleton } from '../../../shared/components/ui/StateFeedback';
 import type {
   GoldSuperSubs,
@@ -97,12 +98,21 @@ export function DashboardPreviewCards({
                 to={`/players/${p.player_id}`}
                 className="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 bg-[var(--bg-surface-elevated)] hover:border-[var(--accent-primary)] border border-transparent transition-all"
               >
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                    {p.player_name}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)] truncate">
-                    {p.club_name || p.competition_id} · {p.age ? `${p.age}y` : 'U23'}
+                <div className="flex items-center gap-3 min-w-0">
+                  {p.club_id && (
+                    <ClubCrest
+                      clubId={p.club_id}
+                      clubName={p.club_name || p.competition_id}
+                      size="sm"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                      {p.player_name}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] truncate">
+                      {p.club_name || p.competition_id} · {p.age ? `${p.age}y` : 'U23'}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
@@ -179,12 +189,21 @@ export function DashboardPreviewCards({
                 to={`/players/${s.player_id}`}
                 className="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 bg-[var(--bg-surface-elevated)] hover:border-[var(--accent-primary)] border border-transparent transition-all"
               >
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
-                    {s.player_name}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)] truncate">
-                    {s.club_name || s.competition_id} · {s.sub_appearances} apps
+                <div className="flex items-center gap-3 min-w-0">
+                  {s.club_id && (
+                    <ClubCrest
+                      clubId={s.club_id}
+                      clubName={s.club_name || s.competition_id}
+                      size="sm"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
+                      {s.player_name}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)] truncate">
+                      {s.club_name || s.competition_id} · {s.sub_appearances} apps
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">

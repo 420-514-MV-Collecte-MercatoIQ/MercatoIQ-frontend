@@ -42,10 +42,7 @@ export function SuperSubsPage() {
     limit,
   });
 
-  const superSubsByLeague = useSuperSubsByLeagueQueries(
-    { season: filters.season, position: filters.position, club_id: filters.club_id },
-    4,
-  );
+  const superSubsByLeague = useSuperSubsByLeagueQueries({}, 4);
 
   const rows = query.data?.data ?? [];
 
@@ -160,26 +157,11 @@ export function SuperSubsPage() {
         }
       />
 
-      <AnalyticsFilterBar
-        filters={filters}
-        onChange={(next) => {
-          setFilters(next);
-          resetPage();
-        }}
-      />
-
-      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
-
       <LeagueChartsGrid
         kicker={t('analytics.kickers.q4')}
         title={t('analytics.fixedLeagueSuperSubsTitle')}
         subtitle={t('analytics.fixedLeagueSuperSubsSubtitle')}
         series={superSubsByLeague}
-        selectedLeague={filters.competition_id}
-        onSelectLeague={(competition_id) => {
-          setFilters((prev) => ({ ...prev, competition_id }));
-          resetPage();
-        }}
         chartHeight={220}
         renderChart={(items) => (
           <CapsuleComparisonChart
@@ -197,6 +179,16 @@ export function SuperSubsPage() {
           />
         )}
       />
+
+      <AnalyticsFilterBar
+        filters={filters}
+        onChange={(next) => {
+          setFilters(next);
+          resetPage();
+        }}
+      />
+
+      {query.isError && <ApiErrorBanner error={query.error} onRetry={() => void query.refetch()} />}
 
       <Card>
         <DataTable

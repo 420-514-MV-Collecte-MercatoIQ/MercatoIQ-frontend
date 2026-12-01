@@ -19,7 +19,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/85 backdrop-blur-md border-b border-[var(--border-subtle)]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 xl:gap-3">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 xl:gap-3">
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
@@ -99,34 +99,8 @@ export function AppShell() {
         )}
       </header>
 
-      <div className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex gap-6">
-        <aside className="hidden lg:flex flex-col items-center gap-2.5 pt-2 shrink-0">
-          <div className="sticky top-24 flex flex-col gap-2 p-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)]">
-            {APP_NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  title={t(item.labelKey)}
-                  aria-label={t(item.labelKey)}
-                  className={({ isActive }) =>
-                    cn(
-                      'h-10 w-10 rounded-full flex items-center justify-center transition-all',
-                      isActive
-                        ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] shadow-[var(--shadow-pill)]'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]',
-                    )
-                  }
-                >
-                  <Icon className="h-4 w-4" />
-                </NavLink>
-              );
-            })}
-          </div>
-        </aside>
-
-        <main className="flex-1 min-w-0">
+      <div className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <main className="min-w-0">
           <ErrorBoundary variant="section" resetKeys={[location.pathname]}>
             <Outlet />
           </ErrorBoundary>
