@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Spinner } from '../../../shared/components/ui/Loaders';
@@ -9,14 +9,16 @@ import { useAuth } from '../context/AuthContext';
 import { getRedirectPath } from '../utils/authSession';
 import { loadGoogleIdentityScript } from '../utils/googleIdentityLoader';
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID?.toString().trim();
-const GOOGLE_OAUTH_URL = import.meta.env.VITE_GOOGLE_OAUTH_URL?.toString().trim();
+function getGoogleClientId(): string {
+  return import.meta.env.VITE_GOOGLE_CLIENT_ID?.toString().trim() ?? '';
+}
+
+function getGoogleOAuthUrl(): string {
+  return import.meta.env.VITE_GOOGLE_OAUTH_URL?.toString().trim() ?? '';
+}
 
 export function isGoogleAuthConfigured(): boolean {
-  return Boolean(
-    import.meta.env.VITE_GOOGLE_CLIENT_ID?.toString().trim() ||
-      import.meta.env.VITE_GOOGLE_OAUTH_URL?.toString().trim(),
-  );
+  return Boolean(getGoogleClientId() || getGoogleOAuthUrl());
 }
 
 function GoogleLogoSvg() {
@@ -50,9 +52,79 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
   const navigate = useNavigate();
   const location = useLocation();
 
+  const googleClientId = getGoogleClientId();
+  const googleOAuthUrl = getGoogleOAuthUrl();
+  const shouldRenderGisButton = !isDemoMode && !googleOAuthUrl && Boolean(googleClientId);
+
   const [loading, setLoading] = useState(false);
+  const [gisButtonReady, setGisButtonReady] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const gisContainerRef = useRef<HTMLDivElement | null>(null);
 
   const redirectTarget = getRedirectPath(location.state);
+
+  const handleCredentialCallback = useCallback(
+    async (response: { credential?: string }) => {
+      if (!response.credential) {
+        setLoading(false);
+        showToast(t('googleAuth.cancelled'), 'info');
+        return;
+      }
+      setLoading(true);
+      try {
+        const { clientFallback } = await loginWithGoogleCredential(response.credential);
+        showToast(
+          clientFallback ? t('googleAuth.clientFallbackNotice') : t('googleAuth.success'),
+          clientFallback ? 'info' : 'success',
+        );
+        navigate(redirectTarget, { replace: true });
+      } catch (err) {
+        showToast(getApiErrorMessage(err, t('googleAuth.unavailable')), 'error');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [loginWithGoogleCredential, navigate, redirectTarget, showToast, t],
+  );
+
+  useEffect(() => {
+    if (!shouldRenderGisButton || !gisContainerRef.current) {
+      setGisButtonReady(false);
+      return;
+    }
+
+    let cancelled = false;
+    loadGoogleIdentityScript()
+      .then((gis) => {
+        if (cancelled || !gisContainerRef.current) return;
+        gis.initialize({
+          client_id: googleClientId,
+          callback: (response) => {
+            void handleCredentialCallback(response);
+          },
+        });
+        const measuredWidth = wrapperRef.current?.offsetWidth ?? 0;
+        const clampedWidth = measuredWidth > 0 ? Math.min(Math.max(measuredWidth, 240), 400) : 360;
+        gisContainerRef.current.innerHTML = '';
+        gis.renderButton(gisContainerRef.current, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: mode === 'signup' ? 'signup_with' : 'continue_with',
+          width: clampedWidth,
+        });
+        setGisButtonReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setGisButtonReady(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [googleClientId, handleCredentialCallback, mode, shouldRenderGisButton]);
 
   const handleDemoGoogleSignIn = async () => {
     setLoading(true);
@@ -73,12 +145,12 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
       return;
     }
 
-    if (GOOGLE_OAUTH_URL) {
-      window.location.href = GOOGLE_OAUTH_URL;
+    if (googleOAuthUrl) {
+      window.location.href = googleOAuthUrl;
       return;
     }
 
-    if (!GOOGLE_CLIENT_ID) {
+    if (!googleClientId) {
       return;
     }
 
@@ -86,25 +158,9 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
     try {
       const gis = await loadGoogleIdentityScript();
       gis.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: async (response) => {
-          if (!response.credential) {
-            setLoading(false);
-            showToast(t('googleAuth.cancelled'), 'info');
-            return;
-          }
-          try {
-            const { clientFallback } = await loginWithGoogleCredential(response.credential);
-            showToast(
-              clientFallback ? t('googleAuth.clientFallbackNotice') : t('googleAuth.success'),
-              clientFallback ? 'info' : 'success',
-            );
-            navigate(redirectTarget, { replace: true });
-          } catch (err) {
-            showToast(getApiErrorMessage(err, t('googleAuth.unavailable')), 'error');
-          } finally {
-            setLoading(false);
-          }
+        client_id: googleClientId,
+        callback: (response) => {
+          void handleCredentialCallback(response);
         },
       });
 
@@ -123,16 +179,28 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
   const buttonLabel =
     mode === 'signup' ? t('googleAuth.signUpWithGoogle') : t('googleAuth.continueWithGoogle');
 
+  const showGisButton = shouldRenderGisButton && gisButtonReady && !loading;
+
   return (
-    <button
-      type="button"
-      disabled={loading}
-      onClick={() => void handleGoogleClick()}
-      className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] text-sm font-semibold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      {loading ? <Spinner size="sm" /> : <GoogleLogoSvg />}
-      <span>{buttonLabel}</span>
-    </button>
+    <div ref={wrapperRef} className="w-full">
+      {shouldRenderGisButton && (
+        <div
+          ref={gisContainerRef}
+          className={showGisButton ? 'w-full flex justify-center' : 'hidden'}
+        />
+      )}
+      {!showGisButton && (
+        <button
+          type="button"
+          disabled={loading}
+          onClick={() => void handleGoogleClick()}
+          className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] text-sm font-semibold inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {loading ? <Spinner size="sm" /> : <GoogleLogoSvg />}
+          <span>{buttonLabel}</span>
+        </button>
+      )}
+    </div>
   );
 }
 
