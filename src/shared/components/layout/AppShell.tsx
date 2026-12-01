@@ -9,7 +9,10 @@ import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { BrandLogo } from './BrandLogo';
 import { Footer } from './Footer';
 import { UserSessionMenu } from './UserSessionMenu';
-import { APP_NAV_ITEMS, TOP_NAV_ITEMS } from './navigationConfig';
+import {
+  APP_NAV_SECTIONS,
+  getActiveNavSection,
+} from './navigationConfig';
 
 export function AppShell() {
   const { t } = useTranslation();
@@ -17,10 +20,14 @@ export function AppShell() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const activeSection = getActiveNavSection(location.pathname);
+  const showSubNav = Boolean(activeSection && activeSection.items.length > 1);
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/85 backdrop-blur-md border-b border-[var(--border-subtle)]">
-        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 xl:gap-3">
+      <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
+        {/* Primary Top Navigation Bar */}
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
@@ -33,52 +40,98 @@ export function AppShell() {
             <BrandLogo to="/dashboard" />
           </div>
 
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0 overflow-x-auto">
-            {TOP_NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={(e) => e.currentTarget.blur()}
-                className={({ isActive }) =>
-                  cn(
-                    'px-2 xl:px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]',
-                    isActive
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-1.5"
+          >
+            {APP_NAV_SECTIONS.map((section) => {
+              const isSectionActive = activeSection?.id === section.id;
+              return (
+                <NavLink
+                  key={section.id}
+                  to={section.defaultTo}
+                  onClick={(e) => e.currentTarget.blur()}
+                  className={cn(
+                    'px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]',
+                    isSectionActive
                       ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)] shadow-[var(--shadow-pill)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]',
-                  )
-                }
-              >
-                {t(item.labelKey)}
-              </NavLink>
-            ))}
+                  )}
+                >
+                  {t(section.labelKey)}
+                </NavLink>
+              );
+            })}
           </nav>
 
           <UserSessionMenu />
         </div>
 
+        {/* Contextual Sub-Navbar */}
+        {showSubNav && activeSection && (
+          <div className="hidden lg:block border-t border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/45">
+            <nav
+              aria-label="Section sub-navigation"
+              className="max-w-[1400px] mx-auto px-6 h-10 flex items-center gap-1"
+            >
+              {activeSection.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={(e) => e.currentTarget.blur()}
+                    className={({ isActive }) =>
+                      cn(
+                        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap',
+                        isActive
+                          ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs border border-[var(--border-subtle)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)]/60',
+                      )
+                    }
+                  >
+                    <Icon className="h-3.5 w-3.5 opacity-80" />
+                    <span>{t(item.labelKey)}</span>
+                  </NavLink>
+                );
+              })}
+            </nav>
+          </div>
+        )}
+
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 space-y-1">
-            {APP_NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all',
-                      isActive
-                        ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)]'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)]',
-                    )
-                  }
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{t(item.labelKey)}</span>
-                </NavLink>
-              );
-            })}
+          <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 space-y-3 max-h-[75vh] overflow-y-auto">
+            {APP_NAV_SECTIONS.map((section) => (
+              <div key={section.id} className="space-y-1">
+                {section.items.length > 1 && (
+                  <div className="px-3.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    {t(section.labelKey)}
+                  </div>
+                )}
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          'flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all',
+                          isActive
+                            ? 'bg-[var(--bg-pill-active)] text-[var(--text-pill-active)]'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)]',
+                        )
+                      }
+                    >
+                      <Icon className="h-4 w-4" />
+                      <span>{t(item.labelKey)}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            ))}
             {isAuthenticated && (
               <NavLink
                 to="/profile"

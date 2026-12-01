@@ -48,6 +48,8 @@ export const fr: TranslationDictionary = {
   nav: {
     overview: 'Vue d’ensemble',
     europeMap: 'Carte Europe',
+    analyticsGroup: 'Analytique',
+    silverDataGroup: 'Données Silver',
     clubRoi: 'ROI Clubs',
     scouting: 'Scouting U23',
     ucl: 'UCL vs Ligue',

@@ -46,6 +46,8 @@ export const en = {
   nav: {
     overview: 'Overview',
     europeMap: 'Europe Map',
+    analyticsGroup: 'Analytics',
+    silverDataGroup: 'Scouting Data',
     clubRoi: 'Club ROI',
     scouting: 'U23 Scouting',
     ucl: 'UCL vs League',

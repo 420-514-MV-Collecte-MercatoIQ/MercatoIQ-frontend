@@ -128,14 +128,15 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <stop offset="100%" stopColor={palette.faceStops[1]} stopOpacity="0.98" />
           </linearGradient>
 
-          <linearGradient id={`${uid}-portrait-fade`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <radialGradient id={`${uid}-portrait-vignette`} cx="50%" cy="46%" r="50%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="72%" stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.98" />
+            <stop offset="84%" stopColor="#ffffff" stopOpacity="0.4" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </linearGradient>
+          </radialGradient>
 
           <mask id={`${uid}-portrait-mask`}>
-            <rect x="0" y="24" width="260" height="196" fill={`url(#${uid}-portrait-fade)`} />
+            <ellipse cx="144" cy="126" rx="62" ry="82" fill={`url(#${uid}-portrait-vignette)`} />
           </mask>
 
           <clipPath id={`${uid}-inner-clip`}>
@@ -179,20 +180,20 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <circle cx="0" cy="0" r="2" fillOpacity="0.55" />
           </g>
 
-          {/* Player Portrait (Frameless Cutout Blending into Nameplate) */}
+          {/* Player Portrait (Soft-Feathered Cutout Blending into Shield) */}
           <g mask={`url(#${uid}-portrait-mask)`}>
             {portraitSrc && !portraitFailed ? (
               <image
                 href={portraitSrc}
-                x="62"
-                y="34"
-                width="156"
-                height="182"
+                x="82"
+                y="44"
+                width="124"
+                height="164"
                 preserveAspectRatio="xMidYMin slice"
                 onError={() => setPortraitFailed(true)}
               />
             ) : (
-              <g transform="translate(142, 128)" fill={palette.accentLine} fillOpacity="0.18">
+              <g transform="translate(144, 128)" fill={palette.accentLine} fillOpacity="0.18">
                 <circle cx="0" cy="-32" r="24" />
                 <path d="M -52 56 C -48 8, -26 -4, 0 -4 C 26 -4, 48 8, 52 56 Z" />
               </g>
