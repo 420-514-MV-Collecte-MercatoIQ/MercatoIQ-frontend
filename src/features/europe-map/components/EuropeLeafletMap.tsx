@@ -18,9 +18,17 @@ interface EuropeLeafletMapProps {
 const EUROPE_CENTER: L.LatLngTuple = [47.2, 5.2];
 const EUROPE_ZOOM = 5;
 
-const CARTO_TILE_URLS = {
-  light: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+const BASEMAP_TILES = {
+  light: {
+    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    labels:
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+  },
+  dark: {
+    base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    labels:
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+  },
 } as const;
 
 function getClubMonogram(name: string): string {
@@ -78,7 +86,7 @@ export function EuropeLeafletMap({
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const tileLayerRef = useRef<L.TileLayer | null>(null);
+  const tileLayerRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const onSelectClubRef = useRef(onSelectClub);
   const hasMountedLeagueEffectRef = useRef(false);
@@ -118,7 +126,7 @@ export function EuropeLeafletMap({
     };
   }, []);
 
-  // Swap free CARTO basemap tiles when Light/Dark theme toggles
+  // Swap free Esri World Gray Canvas basemap tiles when Light/Dark theme toggles
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -128,16 +136,19 @@ export function EuropeLeafletMap({
       tileLayerRef.current = null;
     }
 
-    const tileUrl = theme === 'dark' ? CARTO_TILE_URLS.dark : CARTO_TILE_URLS.light;
-    const layer = L.tileLayer(tileUrl, {
-      subdomains: ['a', 'b', 'c', 'd'],
-      maxZoom: 18,
+    const urls = theme === 'dark' ? BASEMAP_TILES.dark : BASEMAP_TILES.light;
+    const baseLayer = L.tileLayer(urls.base, {
+      maxZoom: 16,
       minZoom: 4,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+    });
+    const labelsLayer = L.tileLayer(urls.labels, {
+      maxZoom: 16,
+      minZoom: 4,
     });
 
-    layer.addTo(map);
-    tileLayerRef.current = layer;
+    const group = L.layerGroup([baseLayer, labelsLayer]).addTo(map);
+    tileLayerRef.current = group;
   }, [theme]);
 
   // Render interactive crest markers via safe DOM nodes
