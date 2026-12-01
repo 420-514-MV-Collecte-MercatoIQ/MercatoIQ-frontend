@@ -7,7 +7,7 @@ import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
 import { TOP_FIVE_LEAGUES } from '../../../shared/types/constants';
 import { cn } from '../../../shared/utils/formatters';
 import { ClubMapInspector } from '../components/ClubMapInspector';
-import { EuropeMapSvg } from '../components/EuropeMapSvg';
+import { EuropeLeafletMap } from '../components/EuropeLeafletMap';
 import { EUROPEAN_CLUBS_GEO, type EuropeanClubGeoProfile } from '../data/europeanClubsGeo';
 
 export function EuropeMapPage() {
@@ -78,7 +78,7 @@ export function EuropeMapPage() {
 
       <div className="grid xl:grid-cols-12 gap-6 items-start">
         <div className="xl:col-span-7">
-          <EuropeMapSvg
+          <EuropeLeafletMap
             clubs={filteredClubs}
             selectedClubId={selectedClub.club_id}
             activeLeague={activeLeague}

@@ -654,6 +654,7 @@ export const fr: TranslationDictionary = {
     subtitle: 'Cliquez sur n’importe quel club européen pour consulter son identité tactique, son terrain, son ROI Gold et ses joueurs suivis.',
     coverageBadge: 'Top 5 Européen · 19 Clubs',
     allEurope: 'Toute l’Europe',
+    resetView: 'Réinitialiser la vue Europe',
     mapAriaLabel: 'Carte interactive des clubs de football européens',
     clubsPlotted: 'clubs affichés',
     tacticalIdentity: 'Identité Tactique & Terrain',

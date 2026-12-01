@@ -651,6 +651,7 @@ export const en = {
     subtitle: 'Click any European club pin to inspect tactical identity, stadium terrain, Gold ROI, and tracked squad assets.',
     coverageBadge: 'Top 5 European Leagues · 19 Clubs',
     allEurope: 'All Europe',
+    resetView: 'Reset Europe view',
     mapAriaLabel: 'Interactive map of European football clubs',
     clubsPlotted: 'clubs plotted',
     tacticalIdentity: 'Tactical Identity & Terrain',
