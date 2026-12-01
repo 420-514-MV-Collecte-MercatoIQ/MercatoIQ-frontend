@@ -17,7 +17,7 @@ import { Card } from '../../../shared/components/ui/Card';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
-import { HeroPhonePreview } from '../components/HeroPhonePreview';
+import { HeroTelemetryChart } from '../components/HeroTelemetryChart';
 
 const HERO_CLUB_PARTNERS = [
   { club_id: 418, name: 'Real Madrid', short: 'Real Madrid' },
@@ -145,9 +145,9 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Right Working Phone Preview */}
+            {/* Right Unique Football Telemetry Wave Graph */}
             <div className="lg:col-span-6 relative">
-              <HeroPhonePreview />
+              <HeroTelemetryChart />
             </div>
           </div>
 
