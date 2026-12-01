@@ -50,6 +50,24 @@ export function formatCompactNumber(value: number | null | undefined, lang = 'en
   }).format(value);
 }
 
+export function formatDateTime(value: string | Date | null | undefined, lang = 'en'): string {
+  if (!value) return '—';
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return '—';
+  return new Intl.DateTimeFormat(resolveLocale(lang), {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(d);
+}
+
+export function formatDuration(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined || !Number.isFinite(ms) || ms < 0) return '—';
+  if (ms < 1000) return `${Math.round(ms)} ms`;
+  return `${(ms / 1000).toFixed(1)} s`;
+}
+
 export function formatInteger(value: number | null | undefined, lang = 'en'): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return '—';
   return new Intl.NumberFormat(resolveLocale(lang)).format(Math.round(value));
