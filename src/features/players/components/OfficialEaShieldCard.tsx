@@ -24,7 +24,6 @@ interface CardPalette {
   inkPrimary: string;
   inkSecondary: string;
   pillFill: string;
-  pillStroke: string;
 }
 
 const PALETTES: Record<PlayerScoutingProfile['cardProfile']['tier'], CardPalette> = {
@@ -36,7 +35,6 @@ const PALETTES: Record<PlayerScoutingProfile['cardProfile']['tier'], CardPalette
     inkPrimary: '#261e12',
     inkSecondary: '#5c4b2e',
     pillFill: '#f9f4e8',
-    pillStroke: '#9d7e43',
   },
   gold: {
     rimStops: ['#9c7222', '#fae8a8', '#875f16', '#e3be68'],
@@ -46,7 +44,6 @@ const PALETTES: Record<PlayerScoutingProfile['cardProfile']['tier'], CardPalette
     inkPrimary: '#271b06',
     inkSecondary: '#594011',
     pillFill: '#fbf1cf',
-    pillStroke: '#8f671c',
   },
   emerald: {
     rimStops: ['#5c7469', '#e5eeea', '#43584f', '#bfd0c8'],
@@ -56,16 +53,13 @@ const PALETTES: Record<PlayerScoutingProfile['cardProfile']['tier'], CardPalette
     inkPrimary: '#16241e',
     inkSecondary: '#3f564c',
     pillFill: '#f2f6f4',
-    pillStroke: '#5b7569',
   },
 };
 
-const STAT_X = [47, 80, 113, 147, 180, 213] as const;
-
 function extractCardDisplayName(fullName: string): string {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
-  if (parts.length <= 1) return fullName;
-  return parts[parts.length - 1];
+  if (parts.length <= 1) return fullName.toUpperCase();
+  return parts[parts.length - 1].toUpperCase();
 }
 
 export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardProps) {
@@ -88,13 +82,15 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
   }, [player.current_club?.club_id]);
 
   const displayName = extractCardDisplayName(player.player_name);
-  const altPos = cardProfile.alternatePositions[0] ?? null;
   const clubId = player.current_club?.club_id ?? null;
 
-  const stats = [
+  const leftStats = [
     { label: t('playerCard.stats.pac'), value: cardProfile.faceStats.pac },
     { label: t('playerCard.stats.sho'), value: cardProfile.faceStats.sho },
     { label: t('playerCard.stats.pas'), value: cardProfile.faceStats.pas },
+  ];
+
+  const rightStats = [
     { label: t('playerCard.stats.dri'), value: cardProfile.faceStats.dri },
     { label: t('playerCard.stats.def'), value: cardProfile.faceStats.def },
     { label: t('playerCard.stats.phy'), value: cardProfile.faceStats.phy },
@@ -124,19 +120,19 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
 
           <linearGradient id={`${uid}-lower-wash`} x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor={palette.faceStops[0]} stopOpacity="0" />
-            <stop offset="22%" stopColor={palette.faceStops[0]} stopOpacity="0.92" />
-            <stop offset="100%" stopColor={palette.faceStops[1]} stopOpacity="0.98" />
+            <stop offset="28%" stopColor={palette.faceStops[1]} stopOpacity="0.95" />
+            <stop offset="100%" stopColor={palette.faceStops[2]} stopOpacity="0.98" />
           </linearGradient>
 
           <radialGradient id={`${uid}-portrait-vignette`} cx="50%" cy="46%" r="50%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
             <stop offset="60%" stopColor="#ffffff" stopOpacity="0.98" />
-            <stop offset="84%" stopColor="#ffffff" stopOpacity="0.4" />
+            <stop offset="84%" stopColor="#ffffff" stopOpacity="0.38" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
 
           <mask id={`${uid}-portrait-mask`}>
-            <ellipse cx="144" cy="126" rx="62" ry="82" fill={`url(#${uid}-portrait-vignette)`} />
+            <ellipse cx="163" cy="126" rx="64" ry="82" fill={`url(#${uid}-portrait-vignette)`} />
           </mask>
 
           <clipPath id={`${uid}-inner-clip`}>
@@ -172,7 +168,7 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
           </g>
 
           {/* Top-Center Heraldic Crest Mark */}
-          <g transform="translate(130, 29)" fill={palette.accentLine}>
+          <g transform="translate(130, 28)" fill={palette.accentLine}>
             <circle cx="-4.5" cy="-6.5" r="1" />
             <circle cx="0" cy="-7.8" r="1.2" />
             <circle cx="4.5" cy="-6.5" r="1" />
@@ -180,27 +176,27 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
             <circle cx="0" cy="0" r="2" fillOpacity="0.55" />
           </g>
 
-          {/* Player Portrait (Soft-Feathered Cutout Blending into Shield) */}
+          {/* Player Portrait on Upper-Right Side (Classic FUT Template) */}
           <g mask={`url(#${uid}-portrait-mask)`}>
             {portraitSrc && !portraitFailed ? (
               <image
                 href={portraitSrc}
-                x="82"
-                y="44"
-                width="124"
-                height="164"
+                x="96"
+                y="42"
+                width="134"
+                height="168"
                 preserveAspectRatio="xMidYMin slice"
                 onError={() => setPortraitFailed(true)}
               />
             ) : (
-              <g transform="translate(144, 128)" fill={palette.accentLine} fillOpacity="0.18">
+              <g transform="translate(163, 128)" fill={palette.accentLine} fillOpacity="0.18">
                 <circle cx="0" cy="-32" r="24" />
                 <path d="M -52 56 C -48 8, -26 -4, 0 -4 C 26 -4, 48 8, 52 56 Z" />
               </g>
             )}
           </g>
 
-          {/* Lower Third Satin Wash */}
+          {/* Lower Satin Wash */}
           <rect x="14" y="192" width="232" height="170" fill={`url(#${uid}-lower-wash)`} />
         </g>
 
@@ -213,136 +209,74 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
           strokeWidth="1.15"
         />
 
-        {/* Upper-Left OVR & Primary Position */}
+        {/* Left-Side Vertical Stack: OVR, Position, Flag, Club Crest */}
         <g fill={palette.inkPrimary} textAnchor="middle">
           <text
-            x="50"
-            y="73"
-            fontSize="38"
+            x="56"
+            y="74"
+            fontSize="37"
             fontWeight="800"
             letterSpacing="-1.2"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
             {cardProfile.overallRating}
           </text>
-          <text x="50" y="92" fontSize="13.5" fontWeight="800" letterSpacing="1">
+          <text x="56" y="94" fontSize="14" fontWeight="800" letterSpacing="0.8">
             {cardProfile.positionCode}
           </text>
-          <line
-            x1="36"
-            y1="101"
-            x2="64"
-            y2="101"
-            stroke={palette.accentLine}
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
         </g>
 
-        {/* Left-Edge PlayStyle+ Hexagonal Badge */}
-        <g transform="translate(18, 178)">
-          <polygon
-            points="0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5"
-            fill={palette.pillFill}
-            stroke={palette.pillStroke}
-            strokeWidth="1.4"
-          />
-          <polygon
-            points="0,-11.5 10,-5.8 10,5.8 0,11.5 -10,5.8 -10,-5.8"
-            fill="none"
-            stroke={palette.accentLine}
-            strokeOpacity="0.4"
-            strokeWidth="0.8"
-          />
-          <path
-            d="M -4.5 2.5 L -0.5 -3.5 L 1.5 0.5 L 5 -3"
-            fill="none"
-            stroke={palette.inkPrimary}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </g>
+        <line
+          x1="40"
+          y1="103"
+          x2="72"
+          y2="103"
+          stroke={palette.accentLine}
+          strokeOpacity="0.5"
+          strokeWidth="1"
+        />
 
-        {/* Right-Edge Alternate Position, Foot, and Skill/Weak-Foot Numeric Tags */}
-        {altPos && (
-          <g transform="translate(208, 60)">
-            <rect
-              x="0"
-              y="0"
-              width="30"
-              height="16"
-              rx="3"
+        <CountryFlagSvg nationality={player.nationality} x={43} y={112} width={26} height={17} />
+
+        <line
+          x1="40"
+          y1="138"
+          x2="72"
+          y2="138"
+          stroke={palette.accentLine}
+          strokeOpacity="0.5"
+          strokeWidth="1"
+        />
+
+        {clubId && !crestFailed ? (
+          <image
+            href={`https://tmssl.akamaized.net/images/wappen/head/${clubId}.png`}
+            x="41"
+            y="147"
+            width="30"
+            height="30"
+            preserveAspectRatio="xMidYMid meet"
+            onError={() => setCrestFailed(true)}
+          />
+        ) : (
+          <g transform="translate(56, 162)">
+            <circle
+              r="11"
               fill={palette.pillFill}
-              stroke={palette.pillStroke}
+              stroke={palette.accentLine}
+              strokeOpacity="0.6"
               strokeWidth="1"
             />
-            <text
-              x="15"
-              y="11.3"
-              textAnchor="middle"
-              fontSize="9.5"
-              fontWeight="800"
-              fill={palette.inkPrimary}
-            >
-              {altPos}
-            </text>
+            <circle r="4" fill={palette.accentLine} fillOpacity="0.45" />
           </g>
         )}
 
-        <g transform="translate(212, 174)">
-          <rect
-            x="0"
-            y="0"
-            width="26"
-            height="15"
-            rx="3"
-            fill={palette.pillFill}
-            stroke={palette.pillStroke}
-            strokeWidth="1"
-          />
-          <text
-            x="13"
-            y="10.8"
-            textAnchor="middle"
-            fontSize="9.5"
-            fontWeight="800"
-            fill={palette.inkPrimary}
-          >
-            {cardProfile.preferredFootCode}
-          </text>
-        </g>
-
-        <g transform="translate(204, 193)">
-          <rect
-            x="0"
-            y="0"
-            width="34"
-            height="15"
-            rx="3"
-            fill={palette.pillFill}
-            stroke={palette.pillStroke}
-            strokeWidth="1"
-          />
-          <text
-            x="17"
-            y="10.8"
-            textAnchor="middle"
-            fontSize="9"
-            fontWeight="800"
-            fill={palette.inkPrimary}
-            style={{ fontVariantNumeric: 'tabular-nums' }}
-          >
-            {`${cardProfile.skillMovesStars} · ${profile.weakFootStars}`}
-          </text>
-        </g>
-
-        {/* Nameplate & 6 Core Attributes */}
+        {/* Center Nameplate */}
         <line
           x1="34"
-          y1="216"
+          y1="208"
           x2="226"
-          y2="216"
+          y2="208"
           stroke={palette.accentLine}
           strokeOpacity="0.45"
           strokeWidth="1"
@@ -350,86 +284,118 @@ export function OfficialEaShieldCard({ player, profile }: OfficialEaShieldCardPr
 
         <text
           x="130"
-          y="239"
+          y="230"
           textAnchor="middle"
-          fontSize="20"
+          fontSize="19"
           fontWeight="800"
-          letterSpacing="-0.3"
+          letterSpacing="0.6"
           fill={palette.inkPrimary}
         >
           {displayName}
         </text>
 
         <line
-          x1="30"
-          y1="249"
-          x2="230"
-          y2="249"
+          x1="34"
+          y1="240"
+          x2="226"
+          y2="240"
           stroke={palette.accentLine}
-          strokeOpacity="0.38"
-          strokeWidth="0.9"
+          strokeOpacity="0.45"
+          strokeWidth="1"
         />
 
-        {stats.map((stat, idx) => (
-          <g key={stat.label} textAnchor="middle">
-            <text
-              x={STAT_X[idx]}
-              y="266"
-              fontSize="9.5"
-              fontWeight="700"
-              letterSpacing="0.5"
-              fill={palette.inkSecondary}
-            >
-              {stat.label}
-            </text>
-            <text
-              x={STAT_X[idx]}
-              y="285"
-              fontSize="16"
-              fontWeight="800"
-              fill={palette.inkPrimary}
-              style={{ fontVariantNumeric: 'tabular-nums' }}
-            >
-              {stat.value}
-            </text>
-          </g>
-        ))}
-
+        {/* Classic 2-Column x 3-Row Stats Block Under Nameplate */}
         <line
-          x1="88"
-          y1="298"
-          x2="172"
-          y2="298"
+          x1="130"
+          y1="252"
+          x2="130"
+          y2="314"
           stroke={palette.accentLine}
-          strokeOpacity="0.38"
-          strokeWidth="0.9"
+          strokeOpacity="0.42"
+          strokeWidth="1"
         />
 
-        {/* Bottom Heraldic Bar: Nationality Flag + Club Crest */}
-        <CountryFlagSvg nationality={player.nationality} x={105} y={310} width={20} height={13} />
+        {leftStats.map((stat, idx) => {
+          const yPos = 266 + idx * 22;
+          return (
+            <g key={stat.label}>
+              <text
+                x="70"
+                y={yPos}
+                textAnchor="end"
+                fontSize="16"
+                fontWeight="800"
+                fill={palette.inkPrimary}
+                style={{ fontVariantNumeric: 'tabular-nums' }}
+              >
+                {stat.value}
+              </text>
+              <text
+                x="77"
+                y={yPos}
+                textAnchor="start"
+                fontSize="13.5"
+                fontWeight="700"
+                letterSpacing="0.4"
+                fill={palette.inkSecondary}
+              >
+                {stat.label}
+              </text>
+            </g>
+          );
+        })}
 
-        {clubId && !crestFailed ? (
-          <image
-            href={`https://tmssl.akamaized.net/images/wappen/head/${clubId}.png`}
-            x="134"
-            y="307"
-            width="19"
-            height="19"
-            preserveAspectRatio="xMidYMid meet"
-            onError={() => setCrestFailed(true)}
-          />
-        ) : (
-          <g transform="translate(143.5, 316.5)">
-            <circle
-              r="7.5"
-              fill={palette.pillFill}
-              stroke={palette.accentLine}
-              strokeOpacity="0.55"
-              strokeWidth="1"
-            />
-            <circle r="3" fill={palette.accentLine} fillOpacity="0.45" />
-          </g>
-        )}
+        {rightStats.map((stat, idx) => {
+          const yPos = 266 + idx * 22;
+          return (
+            <g key={stat.label}>
+              <text
+                x="170"
+                y={yPos}
+                textAnchor="end"
+                fontSize="16"
+                fontWeight="800"
+                fill={palette.inkPrimary}
+                style={{ fontVariantNumeric: 'tabular-nums' }}
+              >
+                {stat.value}
+              </text>
+              <text
+                x="177"
+                y={yPos}
+                textAnchor="start"
+                fontSize="13.5"
+                fontWeight="700"
+                letterSpacing="0.4"
+                fill={palette.inkSecondary}
+              >
+                {stat.label}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Bottom Footer Mark */}
+        <line
+          x1="112"
+          y1="325"
+          x2="148"
+          y2="325"
+          stroke={palette.accentLine}
+          strokeOpacity="0.45"
+          strokeWidth="1"
+        />
+        <text
+          x="130"
+          y="341"
+          textAnchor="middle"
+          fontSize="10.5"
+          fontWeight="800"
+          letterSpacing="1.6"
+          fill={palette.inkSecondary}
+        >
+          MQ
+        </text>
       </svg>
     </div>
   );

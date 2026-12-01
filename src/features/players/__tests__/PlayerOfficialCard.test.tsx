@@ -8,7 +8,7 @@ import { buildPlayerScoutingProfile } from '../utils/playerScoutingProfile';
 import { PlayerOfficialCard } from '../components/PlayerOfficialCard';
 
 describe('PlayerOfficialCard', () => {
-  it('renders official EA shield SVG card, bio matrix, and PlayStyles without emoji clutter', () => {
+  it('renders classic FUT shield SVG card, bio matrix, and PlayStyles without emoji clutter', () => {
     window.localStorage.setItem('mercatoiq_demo_mode', 'true');
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -27,8 +27,10 @@ describe('PlayerOfficialCard', () => {
     expect(
       screen.getByRole('img', { name: 'Kylian Mbappé 91 ST' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('5 · 4')).toBeInTheDocument();
-    expect(screen.getByText('LW')).toBeInTheDocument();
+    expect(screen.getByText('91')).toBeInTheDocument();
+    expect(screen.getByText('ST')).toBeInTheDocument();
+    expect(screen.getByText('97')).toBeInTheDocument();
+    expect(screen.getByText('PAC')).toBeInTheDocument();
     expect(screen.getByText('Quick Step+')).toBeInTheDocument();
     expect(screen.getByText('Rapid+')).toBeInTheDocument();
     expect(screen.getByText(/INF Clairefontaine/)).toBeInTheDocument();
