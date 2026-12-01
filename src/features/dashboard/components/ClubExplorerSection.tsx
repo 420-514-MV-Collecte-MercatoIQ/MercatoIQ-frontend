@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { MousePointerClick, Search } from 'lucide-react';
+import { Globe2, MousePointerClick, Search } from 'lucide-react';
 import { getClubs } from '../../../shared/api/referenceApi';
+import { Button } from '../../../shared/components/ui/Button';
 import { Card } from '../../../shared/components/ui/Card';
 import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
@@ -105,6 +107,11 @@ export function ClubExplorerSection() {
                   {league.id}
                 </button>
               ))}
+              <Link to="/europe-map">
+                <Button variant="secondary" size="sm" leftIcon={<Globe2 className="h-3.5 w-3.5" />}>
+                  {t('nav.europeMap')}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

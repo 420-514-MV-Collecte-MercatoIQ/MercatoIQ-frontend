@@ -4,6 +4,7 @@ import { ThemeProvider } from '../shared/context/ThemeContext';
 import { DemoModeProvider } from '../shared/context/DemoModeContext';
 import { CookieConsentProvider } from '../shared/context/CookieConsentContext';
 import { ToastProvider } from '../shared/context/ToastContext';
+import { ScoutingCopilotProvider } from '../features/copilot/context/ScoutingCopilotContext';
 import { ErrorBoundary } from '../shared/components/ui/ErrorBoundary';
 import { isRetryableApiError } from '../shared/api/httpClient';
 import { AuthProvider } from '../features/auth/context/AuthContext';
@@ -40,7 +41,9 @@ export function App() {
             <DemoModeProvider>
               <ToastProvider>
                 <AuthProvider>
-                  <AppRouter />
+                  <ScoutingCopilotProvider>
+                    <AppRouter />
+                  </ScoutingCopilotProvider>
                 </AuthProvider>
               </ToastProvider>
             </DemoModeProvider>

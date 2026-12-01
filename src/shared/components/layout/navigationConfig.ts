@@ -2,6 +2,7 @@ import {
   Activity,
   ArrowLeftRight,
   BarChart3,
+  Globe2,
   LayoutDashboard,
   Mail,
   Radar,
@@ -19,6 +20,7 @@ export interface AppNavItem {
 
 export const APP_NAV_ITEMS: AppNavItem[] = [
   { to: '/dashboard', labelKey: 'nav.overview', icon: LayoutDashboard },
+  { to: '/europe-map', labelKey: 'nav.europeMap', icon: Globe2 },
   { to: '/club-roi', labelKey: 'nav.clubRoi', icon: BarChart3 },
   { to: '/scouting', labelKey: 'nav.scouting', icon: Radar },
   { to: '/ucl-vs-domestic', labelKey: 'nav.ucl', icon: Trophy },
@@ -29,4 +31,4 @@ export const APP_NAV_ITEMS: AppNavItem[] = [
   { to: '/contact', labelKey: 'nav.contact', icon: Mail },
 ];
 
-export const TOP_NAV_ITEMS = APP_NAV_ITEMS.slice(0, 8);
+export const TOP_NAV_ITEMS = APP_NAV_ITEMS.slice(0, 9);

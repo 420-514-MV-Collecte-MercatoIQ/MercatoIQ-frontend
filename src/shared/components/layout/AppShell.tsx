@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, User, X } from 'lucide-react';
 import { useAuth } from '../../../features/auth/context/AuthContext';
+import { ScoutingCopilotWidget } from '../../../features/copilot/components/ScoutingCopilotWidget';
 import { cn } from '../../utils/formatters';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { BrandLogo } from './BrandLogo';
@@ -108,6 +109,7 @@ export function AppShell() {
       </div>
 
       <Footer compact />
+      <ScoutingCopilotWidget />
     </div>
   );
 }

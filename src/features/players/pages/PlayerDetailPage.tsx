@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Building2, Calendar, Pencil, ShieldAlert, Trash2 } from 'lucide-react';
+import { ArrowLeft, Building2, Calendar, MessageSquareText, Pencil, ShieldAlert, Trash2 } from 'lucide-react';
 import { getApiErrorMessage } from '../../../shared/api/httpClient';
 import { Card } from '../../../shared/components/ui/Card';
 import { Button } from '../../../shared/components/ui/Button';
@@ -16,11 +16,15 @@ import {
   formatCompactEur,
   formatDate,
 } from '../../../shared/utils/formatters';
+import { useScoutingCopilotOptional } from '../../copilot/context/ScoutingCopilotContext';
 import { useTransfersQuery } from '../../transfers/hooks/useTransfersQueries';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerFormModal } from '../components/PlayerFormModal';
+import { PlayerMovementSimulator } from '../components/PlayerMovementSimulator';
+import { PlayerTacticalDossier } from '../components/PlayerTacticalDossier';
 import { PlayerTransferHistory } from '../components/PlayerTransferHistory';
 import { PlayerValuationChart } from '../components/PlayerValuationChart';
+import { buildPlayerScoutingProfile } from '../utils/playerScoutingProfile';
 import {
   useDeletePlayerMutation,
   usePlayerDetailQuery,
@@ -34,6 +38,7 @@ export function PlayerDetailPage() {
   const lang = i18n.language;
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const copilot = useScoutingCopilotOptional();
 
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -114,6 +119,7 @@ export function PlayerDetailPage() {
   }
 
   const age = calculateAge(player.date_of_birth);
+  const scoutingProfile = buildPlayerScoutingProfile(player);
 
   return (
     <div className="space-y-6">
@@ -152,7 +158,24 @@ export function PlayerDetailPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {copilot && (
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<MessageSquareText className="h-4 w-4" />}
+              onClick={() =>
+                copilot.openCopilot({
+                  type: 'player',
+                  id: player.player_id,
+                  name: player.player_name,
+                  initialPrompt: t('copilot.playerQuickPrompt', { name: player.player_name }),
+                })
+              }
+            >
+              {t('playerDossier.askCopilot')}
+            </Button>
+          )}
           <Button
             variant="secondary"
             leftIcon={<Pencil className="h-4 w-4" />}
@@ -202,6 +225,10 @@ export function PlayerDetailPage() {
           }
         />
       </div>
+
+      <PlayerMovementSimulator player={player} profile={scoutingProfile} />
+
+      <PlayerTacticalDossier player={player} profile={scoutingProfile} />
 
       <div className="grid xl:grid-cols-12 gap-5">
         <PlayerValuationChart valuations={player.market_valuations ?? []} />
