@@ -18,6 +18,7 @@ import { useToast } from '../../../shared/context/ToastContext';
 import { useDebounce } from '../../../shared/hooks/useDebounce';
 import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
 import { usePagination } from '../../../shared/hooks/usePagination';
+import { useCanMutate } from '../../../shared/hooks/useCanMutate';
 import { POSITIONS } from '../../../shared/types/constants';
 import type { ClubOption, SilverPlayer } from '../../../shared/types/domain.types';
 import { exportToCsv } from '../../../shared/utils/exportCsv';
@@ -36,6 +37,7 @@ export function PlayersPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { showToast } = useToast();
+  const { canMutate, isDemoMode } = useCanMutate();
 
   const [nameInput, setNameInput] = useState(searchParams.get('name') ?? '');
   const debouncedName = useDebounce(nameInput, 300);
@@ -172,25 +174,29 @@ export function PlayersPage() {
           >
             <Eye className="h-3.5 w-3.5" />
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setEditingPlayer(p);
-              setFormOpen(true);
-            }}
-            aria-label={t('common.edit')}
-          >
-            <Pencil className="h-3.5 w-3.5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setDeletingPlayer(p)}
-            aria-label={t('common.delete')}
-          >
-            <Trash2 className="h-3.5 w-3.5 text-[var(--accent-negative)]" />
-          </Button>
+          {canMutate && (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setEditingPlayer(p);
+                  setFormOpen(true);
+                }}
+                aria-label={t('common.edit')}
+              >
+                <Pencil className="h-3.5 w-3.5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setDeletingPlayer(p)}
+                aria-label={t('common.delete')}
+              >
+                <Trash2 className="h-3.5 w-3.5 text-[var(--accent-negative)]" />
+              </Button>
+            </>
+          )}
         </div>
       ),
     },
@@ -211,15 +217,18 @@ export function PlayersPage() {
             >
               {t('common.exportCsv')}
             </Button>
-            <Button
-              leftIcon={<Plus className="h-4 w-4" />}
-              onClick={() => {
-                setEditingPlayer(null);
-                setFormOpen(true);
-              }}
-            >
-              {t('players.addPlayer')}
-            </Button>
+            {isDemoMode && <Badge tone="secondary">{t('common.demoMode')}</Badge>}
+            {canMutate && (
+              <Button
+                leftIcon={<Plus className="h-4 w-4" />}
+                onClick={() => {
+                  setEditingPlayer(null);
+                  setFormOpen(true);
+                }}
+              >
+                {t('players.addPlayer')}
+              </Button>
+            )}
           </>
         }
       />

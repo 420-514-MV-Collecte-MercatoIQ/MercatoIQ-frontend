@@ -10,6 +10,7 @@ import { ConfirmDialog } from '../../../shared/components/ui/Modal';
 import { ApiErrorBanner, LoadingSkeleton } from '../../../shared/components/ui/StateFeedback';
 import { useToast } from '../../../shared/context/ToastContext';
 import { useDocumentTitle } from '../../../shared/hooks/useDocumentTitle';
+import { useCanMutate } from '../../../shared/hooks/useCanMutate';
 import { useScoutingCopilotOptional } from '../../copilot/context/ScoutingCopilotContext';
 import { useTransfersQuery } from '../../transfers/hooks/useTransfersQueries';
 import { PlayerFormModal } from '../components/PlayerFormModal';
@@ -31,6 +32,7 @@ export function PlayerDetailPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { showToast } = useToast();
+  const { canMutate } = useCanMutate();
   const copilot = useScoutingCopilotOptional();
 
   const [editOpen, setEditOpen] = useState(false);
@@ -165,22 +167,26 @@ export function PlayerDetailPage() {
               {t('playerDossier.askCopilot')}
             </Button>
           )}
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={<Pencil className="h-4 w-4" />}
-            onClick={() => setEditOpen(true)}
-          >
-            {t('common.edit')}
-          </Button>
-          <Button
-            variant="danger"
-            size="sm"
-            leftIcon={<Trash2 className="h-4 w-4" />}
-            onClick={() => setDeleteOpen(true)}
-          >
-            {t('common.delete')}
-          </Button>
+          {canMutate && (
+            <>
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<Pencil className="h-4 w-4" />}
+                onClick={() => setEditOpen(true)}
+              >
+                {t('common.edit')}
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                leftIcon={<Trash2 className="h-4 w-4" />}
+                onClick={() => setDeleteOpen(true)}
+              >
+                {t('common.delete')}
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
