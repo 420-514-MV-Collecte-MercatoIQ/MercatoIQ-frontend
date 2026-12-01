@@ -9,9 +9,9 @@ interface ClubCrestProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<ClubCrestProps['size']>, string> = {
-  sm: 'h-8 w-8 rounded-xl p-1',
-  md: 'h-12 w-12 rounded-2xl p-1.5',
-  lg: 'h-14 w-14 rounded-2xl p-2',
+  sm: 'h-7 w-7',
+  md: 'h-11 w-11',
+  lg: 'h-14 w-14',
 };
 
 const TEXT_CLASSES: Record<NonNullable<ClubCrestProps['size']>, string> = {
@@ -38,8 +38,9 @@ export function ClubCrest({ clubId, clubName, size = 'md', className }: ClubCres
   return (
     <div
       className={cn(
-        'inline-flex items-center justify-center shrink-0 bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] overflow-hidden',
+        'inline-flex items-center justify-center shrink-0 select-none',
         SIZE_CLASSES[size],
+        hasError && 'rounded-full bg-[var(--bg-surface-elevated)]',
         className,
       )}
     >
@@ -50,7 +51,7 @@ export function ClubCrest({ clubId, clubName, size = 'md', className }: ClubCres
           loading="lazy"
           decoding="async"
           onError={() => setHasError(true)}
-          className="h-full w-full object-contain select-none"
+          className="h-full w-full object-contain drop-shadow-[0_2px_6px_rgba(15,23,42,0.10)]"
         />
       ) : (
         <span

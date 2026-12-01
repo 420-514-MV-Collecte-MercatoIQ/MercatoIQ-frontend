@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { LogOut, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { LogOut, ShieldCheck, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../../../features/auth/context/AuthContext';
 import { useDemoMode } from '../../context/DemoModeContext';
 import { getHealthStatus } from '../../api/healthApi';
@@ -53,16 +53,16 @@ export function UserSessionMenu() {
           </>
         ) : (
           <>
-            <span
-              className={cn(
-                'h-2 w-2 rounded-full',
-                healthQuery.isSuccess
-                  ? 'bg-[var(--accent-positive)]'
-                  : healthQuery.isError
-                    ? 'bg-[var(--accent-negative)]'
-                    : 'bg-[var(--text-muted)]',
-              )}
-            />
+            {healthQuery.isError ? (
+              <WifiOff className="h-3.5 w-3.5 text-[var(--accent-negative)]" />
+            ) : (
+              <Wifi
+                className={cn(
+                  'h-3.5 w-3.5',
+                  healthQuery.isSuccess ? 'text-[var(--accent-positive)]' : 'text-[var(--text-muted)]',
+                )}
+              />
+            )}
             <span>{t('common.liveApi')}</span>
           </>
         )}

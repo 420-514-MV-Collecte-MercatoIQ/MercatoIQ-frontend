@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { MousePointerClick, Search } from 'lucide-react';
 import { getClubs } from '../../../shared/api/referenceApi';
-import { Badge } from '../../../shared/components/ui/Badge';
 import { Card } from '../../../shared/components/ui/Card';
 import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
@@ -127,32 +126,26 @@ export function ClubExplorerSection() {
                     setSelectedClub((prev) => (prev?.club_id === club.club_id ? null : club))
                   }
                   className={cn(
-                    'group flex flex-col items-center justify-between gap-2.5 rounded-2xl p-3.5 text-center border transition-all duration-200 cursor-pointer',
+                    'group flex flex-col items-center justify-between gap-2.5 rounded-2xl p-4 text-center transition-all duration-200 cursor-pointer',
                     isSelected
-                      ? 'bg-[var(--accent-primary-soft)] border-[var(--accent-primary)] shadow-[var(--shadow-pill)] -translate-y-0.5'
-                      : 'bg-[var(--bg-surface-elevated)]/65 border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-elevated)] hover:-translate-y-0.5',
+                      ? 'bg-[var(--bg-surface)] ring-2 ring-[var(--text-primary)]/20 shadow-[var(--shadow-card)] -translate-y-0.5'
+                      : 'bg-[var(--bg-surface-elevated)]/45 hover:bg-[var(--bg-surface)] hover:shadow-[var(--shadow-card)] hover:-translate-y-0.5',
                   )}
                 >
                   <ClubCrest
                     clubId={club.club_id}
                     clubName={club.name}
                     size="md"
-                    className={cn(
-                      'transition-transform duration-200 group-hover:scale-105',
-                      isSelected && 'border-[var(--accent-primary)]/40 bg-[var(--bg-surface)]',
-                    )}
+                    className="transition-transform duration-200 group-hover:scale-105"
                   />
-                  <div className="w-full space-y-1 min-w-0">
+                  <div className="w-full space-y-0.5 min-w-0">
                     <span className="block text-xs font-semibold text-[var(--text-primary)] truncate">
                       {club.name}
                     </span>
                     {club.domestic_competition_id && (
-                      <Badge
-                        tone={isSelected ? 'primary' : 'neutral'}
-                        className="text-[10px] px-2 py-0 font-mono-num"
-                      >
+                      <span className="block text-[10px] font-mono-num text-[var(--text-muted)]">
                         {club.domestic_competition_id}
-                      </Badge>
+                      </span>
                     )}
                   </div>
                 </button>

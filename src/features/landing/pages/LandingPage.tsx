@@ -7,7 +7,6 @@ import {
   Database,
   Radar,
   ShieldCheck,
-  Sparkles,
   Trophy,
   Zap,
 } from 'lucide-react';
@@ -19,13 +18,14 @@ import { Badge } from '../../../shared/components/ui/Badge';
 import { ClubCrest } from '../../../shared/components/ui/ClubCrest';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
 
-const FEATURED_HERO_CLUBS = [
-  { club_id: 418, name: 'Real Madrid', code: 'ES1' },
-  { club_id: 11, name: 'Arsenal FC', code: 'GB1' },
-  { club_id: 583, name: 'Paris Saint-Germain', code: 'FR1' },
-  { club_id: 46, name: 'Inter Milan', code: 'IT1' },
-  { club_id: 27, name: 'FC Bayern Munich', code: 'L1' },
-  { club_id: 15, name: 'Bayer 04 Leverkusen', code: 'L1' },
+const HERO_CLUB_PARTNERS = [
+  { club_id: 418, name: 'Real Madrid', short: 'Real Madrid' },
+  { club_id: 11, name: 'Arsenal FC', short: 'Arsenal' },
+  { club_id: 583, name: 'Paris Saint-Germain', short: 'PSG' },
+  { club_id: 27, name: 'FC Bayern Munich', short: 'Bayern' },
+  { club_id: 46, name: 'Inter Milan', short: 'Inter' },
+  { club_id: 15, name: 'Bayer 04 Leverkusen', short: 'Leverkusen' },
+  { club_id: 131, name: 'FC Barcelona', short: 'Barcelona' },
 ];
 
 export function LandingPage() {
@@ -81,33 +81,32 @@ export function LandingPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <PublicNavbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
-        {/* Executive Hero Card */}
-        <section className="relative overflow-hidden rounded-3xl p-8 sm:p-14 bg-[#0f172a] border border-white/10 text-white shadow-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.28),transparent_55%)] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(16,185,129,0.12),transparent_55%)] pointer-events-none" />
+      {/* Full-width luminous silk-mesh editorial hero */}
+      <section className="hero-silk-mesh border-b border-[var(--border-subtle)] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-14">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Copy & CTAs */}
+            <div className="lg:col-span-6 space-y-7">
+              <div className="space-y-4">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+                  {t('landing.badge')}
+                </span>
 
-          <div className="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 bg-white/8 border border-white/15 text-xs font-semibold tracking-wide text-white/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>{t('landing.badge')}</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.03em] leading-[1.06] text-[var(--text-primary)]">
+                  {t('landing.heroTitle')}
+                </h1>
+
+                <p className="text-base text-[var(--text-secondary)] max-w-lg leading-relaxed">
+                  {t('landing.heroSubtitle')}
+                </p>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-                {t('landing.heroTitle')}
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                {t('landing.heroSubtitle')}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link to="/dashboard">
                   <Button
                     size="lg"
-                    className="!bg-white !text-[#0f172a] hover:!bg-slate-100"
-                    rightIcon={<ArrowRight className="h-4 w-4" />}
+                    variant="primary"
+                    className="!rounded-xl !px-6"
                   >
                     {t('landing.ctaPrimary')}
                   </Button>
@@ -116,82 +115,183 @@ export function LandingPage() {
                   size="lg"
                   variant="secondary"
                   onClick={handleTryDemo}
-                  className="!bg-white/10 !text-white !border-white/20 hover:!bg-white/15"
-                  leftIcon={<Sparkles className="h-4 w-4 text-emerald-400" />}
+                  className="!rounded-xl !bg-[var(--bg-surface)] !text-[var(--text-primary)] !border-[var(--border-strong)] shadow-sm hover:!shadow-md"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
                 >
                   {t('landing.ctaDemo')}
                 </Button>
-                <Link to="/login">
-                  <Button
-                    size="lg"
-                    variant="ghost"
-                    className="!text-slate-300 hover:!text-white hover:!bg-white/10"
-                  >
-                    {t('landing.ctaSecondary')}
-                  </Button>
-                </Link>
+              </div>
+
+              <div className="pt-2 space-y-2.5">
+                <div className="flex items-center -space-x-1.5">
+                  {HERO_CLUB_PARTNERS.slice(0, 4).map((club) => (
+                    <div
+                      key={club.club_id}
+                      className="h-9 w-9 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm flex items-center justify-center p-1"
+                    >
+                      <ClubCrest clubId={club.club_id} clubName={club.name} size="sm" />
+                    </div>
+                  ))}
+                </div>
+                <div>
+                  <div className="text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+                    48.6k+ {t('dashboard.appearancesAnalyzed')}
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5 max-w-sm">
+                    {t('landing.pillarsSubtitle')}
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Right Club Coverage & Intelligence Preview */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#161e31]/90 border border-white/10 backdrop-blur-xl p-6 space-y-5 shadow-2xl">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-xs uppercase tracking-[0.14em] text-slate-400">
-                    GOLD INTELLIGENCE COVERAGE
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 font-mono-num">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    2012–2025
-                  </span>
-                </div>
+            {/* Right Smooth Showcase Preview with Floating Glass Cards */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative mx-auto max-w-[440px]">
+                {/* Main Smooth Elevated Frame */}
+                <div className="rounded-[2.25rem] bg-[var(--bg-surface)] border border-[var(--border-strong)]/80 p-6 sm:p-7 shadow-[var(--shadow-float)] space-y-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-medium text-[var(--text-muted)]">
+                        {t('clubRoi.title')}
+                      </div>
+                      <div className="text-sm font-semibold text-[var(--text-primary)] mt-0.5">
+                        Top-5 League Efficiency
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
+                        +182.4%
+                      </div>
+                      <div className="text-[11px] font-semibold text-[var(--accent-positive)] font-mono-num">
+                        +18.2% YoY
+                      </div>
+                    </div>
+                  </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                      {t('dashboard.appearancesAnalyzed')}
+                  {/* Smooth Curved SVG Area Chart */}
+                  <div className="relative pt-2">
+                    <svg
+                      viewBox="0 0 360 118"
+                      className="w-full h-28 overflow-visible"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient id="heroCurveFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="var(--accent-secondary)" stopOpacity="0.18" />
+                          <stop offset="100%" stopColor="var(--accent-secondary)" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M 8 88 C 52 84, 78 52, 122 56 C 168 60, 198 22, 248 28 C 292 33, 322 14, 352 10 L 352 110 L 8 110 Z"
+                        fill="url(#heroCurveFill)"
+                      />
+                      <path
+                        d="M 8 88 C 52 84, 78 52, 122 56 C 168 60, 198 22, 248 28 C 292 33, 322 14, 352 10"
+                        fill="none"
+                        stroke="var(--accent-secondary)"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                      <circle
+                        cx="248"
+                        cy="28"
+                        r="4.5"
+                        fill="var(--bg-surface)"
+                        stroke="var(--accent-negative)"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
+                    <div className="flex justify-between text-[10px] font-medium text-[var(--text-muted)] px-1 pt-1">
+                      <span>2019</span>
+                      <span>2020</span>
+                      <span>2021</span>
+                      <span>2022</span>
+                      <span>2023</span>
+                      <span>2024</span>
                     </div>
-                    <div className="font-display text-3xl font-bold mt-1 tabular-nums">48.6K</div>
                   </div>
-                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                      {t('dashboard.topRoiClub')}
-                    </div>
-                    <div className="font-display text-3xl font-bold text-emerald-400 mt-1 tabular-nums">
-                      +182%
-                    </div>
-                  </div>
-                </div>
 
-                <div className="space-y-2.5 pt-1">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
-                    {t('clubExplorer.kicker')}
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {FEATURED_HERO_CLUBS.map((club) => (
-                      <Link
-                        key={club.club_id}
-                        to="/dashboard"
-                        className="flex flex-col items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 p-2.5 transition-colors"
+                  {/* Clean Club Rows */}
+                  <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">
+                      {t('clubExplorer.title')}
+                    </div>
+                    {[
+                      { id: 15, name: 'Bayer 04 Leverkusen', meta: 'L1 · 2024/25', val: '+182.4%', pos: true },
+                      { id: 11, name: 'Arsenal FC', meta: 'GB1 · 2024/25', val: '+114.8%', pos: true },
+                      { id: 418, name: 'Real Madrid', meta: 'ES1 · 2024/25', val: '+96.2%', pos: true },
+                    ].map((row) => (
+                      <div
+                        key={row.id}
+                        className="flex items-center justify-between gap-3 py-1.5"
                       >
-                        <ClubCrest
-                          clubId={club.club_id}
-                          clubName={club.name}
-                          size="sm"
-                          className="!bg-white/10 !border-white/15"
-                        />
-                        <span className="text-[11px] font-medium text-slate-200 truncate max-w-full">
-                          {club.name.split(' ')[0]}
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <ClubCrest clubId={row.id} clubName={row.name} size="sm" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                              {row.name}
+                            </div>
+                            <div className="text-[11px] text-[var(--text-muted)]">{row.meta}</div>
+                          </div>
+                        </div>
+                        <span className="text-xs font-semibold font-mono-num text-[var(--accent-positive)]">
+                          {row.val}
                         </span>
-                      </Link>
+                      </div>
                     ))}
+                  </div>
+                </div>
+
+                {/* Floating Stat Card (Right) */}
+                <div className="hidden sm:block absolute -right-8 top-28 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] px-4 py-3 shadow-[var(--shadow-float)]">
+                  <div className="text-[10px] font-medium text-[var(--text-muted)]">
+                    {t('clubRoi.columns.valueGain')}
+                  </div>
+                  <div className="text-lg font-bold tracking-tight text-[var(--text-primary)] tabular-nums mt-0.5">
+                    €142.8M
+                  </div>
+                  <div className="text-[10px] text-[var(--accent-positive)] font-medium mt-0.5">
+                    +€24.1M vs prior window
+                  </div>
+                </div>
+
+                {/* Floating Split Card (Left) */}
+                <div className="hidden sm:block absolute -left-8 bottom-24 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] px-4 py-3 shadow-[var(--shadow-float)] w-44">
+                  <div className="text-[10px] font-medium text-[var(--text-muted)] mb-1.5">
+                    {t('scouting.columns.ratio')}
+                  </div>
+                  <div className="h-2 rounded-full bg-[var(--bg-surface-muted)] overflow-hidden flex">
+                    <div className="h-full w-3/5 bg-[#6366f1]" />
+                    <div className="h-full w-2/5 bg-[var(--accent-positive)]" />
+                  </div>
+                  <div className="flex items-center justify-between mt-2 text-xs font-bold font-mono-num text-[var(--text-primary)]">
+                    <span>U23 Fair</span>
+                    <span>1.71x</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
 
+          {/* Bottom Club Logo Strip */}
+          <div className="mt-14 pt-8 border-t border-[var(--border-subtle)]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-6 sm:gap-8">
+              {HERO_CLUB_PARTNERS.map((club) => (
+                <Link
+                  key={club.club_id}
+                  to="/dashboard"
+                  className="inline-flex items-center gap-2.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors opacity-85 hover:opacity-100"
+                >
+                  <ClubCrest clubId={club.club_id} clubName={club.name} size="sm" />
+                  <span className="text-sm font-semibold tracking-tight">{club.short}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
         {/* Four Gold Analytical Engines */}
         <section id="pillars" className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -215,13 +315,13 @@ export function LandingPage() {
               const Icon = pillar.icon;
               return (
                 <Link key={pillar.to} to={pillar.to} className="group">
-                  <Card className="h-full flex flex-col justify-between gap-5 group-hover:border-[var(--accent-primary)] transition-all">
+                  <Card className="h-full flex flex-col justify-between gap-5 group-hover:-translate-y-0.5 group-hover:shadow-[var(--shadow-float)] transition-all">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="h-10 w-10 rounded-2xl bg-[var(--accent-primary-soft)] text-[var(--accent-primary)] flex items-center justify-center">
+                        <span className="inline-flex items-center justify-center text-[var(--accent-primary)]">
                           <Icon className="h-5 w-5" />
-                        </div>
-                        <span className="font-mono-num text-[11px] px-2.5 py-1 rounded-full bg-[var(--accent-secondary-soft)] text-[var(--accent-secondary)] font-semibold">
+                        </span>
+                        <span className="font-mono-num text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] font-medium">
                           {pillar.tag}
                         </span>
                       </div>
@@ -254,7 +354,7 @@ export function LandingPage() {
             <Card className="space-y-3">
               <div className="flex items-center justify-between">
                 <Database className="h-5 w-5 text-[var(--accent-primary)]" />
-                <Badge tone="primary">/players · /transfers</Badge>
+                <Badge tone="neutral">/players · /transfers</Badge>
               </div>
               <h3 className="text-base font-bold">{t('landing.stackCard1Title')}</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -264,7 +364,7 @@ export function LandingPage() {
             <Card className="space-y-3">
               <div className="flex items-center justify-between">
                 <ShieldCheck className="h-5 w-5 text-[var(--accent-positive)]" />
-                <Badge tone="positive">/auth/login · /register</Badge>
+                <Badge tone="neutral">/auth/login · /register</Badge>
               </div>
               <h3 className="text-base font-bold">{t('landing.stackCard2Title')}</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -274,7 +374,7 @@ export function LandingPage() {
             <Card className="space-y-3">
               <div className="flex items-center justify-between">
                 <Activity className="h-5 w-5 text-[var(--accent-secondary)]" />
-                <Badge tone="secondary">/health · /admin</Badge>
+                <Badge tone="neutral">/health · /admin</Badge>
               </div>
               <h3 className="text-base font-bold">{t('landing.stackCard3Title')}</h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">

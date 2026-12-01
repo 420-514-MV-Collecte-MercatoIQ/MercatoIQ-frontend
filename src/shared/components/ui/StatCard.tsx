@@ -30,9 +30,9 @@ export function StatCard({
           {label}
         </span>
         {icon && (
-          <div className="h-8 w-8 rounded-2xl bg-[var(--bg-surface-elevated)] flex items-center justify-center text-[var(--text-secondary)]">
+          <span className="inline-flex items-center justify-center text-[var(--text-muted)]">
             {icon}
-          </div>
+          </span>
         )}
       </div>
       <div className="flex items-baseline justify-between gap-2 flex-wrap">

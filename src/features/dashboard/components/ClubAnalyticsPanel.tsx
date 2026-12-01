@@ -146,7 +146,7 @@ export function ClubAnalyticsPanel({ club, onClose }: ClubAnalyticsPanelProps) {
   const hasItems = Boolean(payload && payload.items.length > 0);
 
   return (
-    <Card className="animate-fade-slide-up border-[var(--accent-primary)]/25 space-y-6">
+    <Card className="animate-fade-slide-up space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-4 min-w-0">
           <ClubCrest clubId={club.club_id} clubName={club.name} size="lg" />
