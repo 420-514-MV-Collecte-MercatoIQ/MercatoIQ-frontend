@@ -13,6 +13,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-1E293B?style=flat-square&logo=tailwindcss&logoColor=38BDF8&labelColor=0F172A)](https://tailwindcss.com/)
 [![TanStack Query](https://img.shields.io/badge/TanStack_Query-v5-1E293B?style=flat-square&logo=reactquery&logoColor=FF4154&labelColor=0F172A)](https://tanstack.com/query/latest)
 [![Recharts](https://img.shields.io/badge/Recharts-2.15-1E293B?style=flat-square&labelColor=0F172A)](https://recharts.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-1E293B?style=flat-square&logo=leaflet&logoColor=199900&labelColor=0F172A)](https://leafletjs.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-3-1E293B?style=flat-square&logo=vitest&logoColor=A3E635&labelColor=0F172A)](https://vitest.dev/)
 
 [Architecture](#architecture) · [Fixed Top-5 League Charts](#fixed-top-5-league-chart-grids) · [Routes & Features](#routes--features) · [API Integration](#backend-api-integration) · [Quick Start](#quick-start) · [Environment](#environment-variables) · [Project Structure](#project-structure) · [Scripts & Testing](#scripts--testing)
@@ -59,19 +60,23 @@ Across `/dashboard` and all four Gold analytical pages (`/club-roi`, `/scouting`
 | `/about`, `/contact`, `/privacy`, `/terms` | Info & Legal | Public | Platform background, contact info, privacy & terms pages |
 | `/login`, `/register` | Auth Pages | `GuestRoute` | Email/password JWT auth with inline validation, forgot-password modal, optional Google Identity Services / OAuth redirect |
 | `/auth/callback` | `AuthCallbackPage` | Public | OAuth redirect token & user session ingestion |
-| `/dashboard` | `DashboardPage` | AppShell | Gold KPIs, freshness timestamp, Fixed Top-5 League Club ROI chart grid, `/command` Explorer Command Bar (`/club-roi`, `/scouting-u23`, `/ucl-vs-domestic`, `/super-subs`, `/players`, `/transfers`, or player name search), snapshot progress bars, Q2/Q4 preview cards |
+| `/dashboard` | `DashboardPage` | AppShell | Gold KPIs, freshness timestamp, Interactive Club Crest Explorer (`ClubExplorerSection`), Static Top-5 League Club ROI benchmark grid, `/command` Explorer Command Bar, snapshot progress bars, Q2/Q4 preview cards |
+| `/europe-map` | `EuropeMapPage` | AppShell | **Interactive European Club Map (`Leaflet.js`):** Real geography via keyless Esri World Light/Dark Gray Canvas tiles, 19 Top-5 European club pins, league filters, stadium/pitch specs, tactical identity (`PPDA`, possession, academy index), Gold ROI & squad inspector (`ClubMapInspector`) |
 | `/club-roi` | `ClubRoiPage` | AppShell | **Q1 · Club Transfer ROI:** Fixed Top-5 League ROI bar charts, paginated table, CSV export |
 | `/scouting` | `ScoutingU23Page` | AppShell | **Q2 · ML U23 Scouting:** Fixed Top-5 League market value vs. ML fair value scatter charts, undervalued ratio rankings, CSV export |
 | `/ucl-vs-domestic` | `UclVsDomesticPage` | AppShell | **Q3 · UCL vs Domestic:** Fixed Top-5 League diverging Goals/90 delta charts, paginated comparison table, CSV export |
 | `/super-subs` | `SuperSubsPage` | AppShell | **Q4 · Super-Subs:** Fixed Top-5 League `CapsuleComparisonChart` (bench vs. starter G+A/90 with hover tooltips), Super-Sub Score leaderboard, CSV export |
-| `/players`, `/players/:id` | `PlayersPage`, `PlayerDetailPage` | AppShell | **Silver Players CRUD:** Debounced search, multi-filter bar, paginated table (`limit <= 100`), inline-validated create/edit modal matching NestJS `ValidationPipe` (`forbidNonWhitelisted`), valuation trajectory chart, transfer history, delete confirmation, CSV export |
+| `/players`, `/players/:id` | `PlayersPage`, `PlayerDetailPage` | AppShell | **Silver Players & Scouting Suite:** Searchable `<ClubSelect />`, paginated CRUD, Official FUT Shield Card (`OfficialEaShieldCard`) with background-free `700x700` PNG cutouts (`playerCutoutApi.ts`) & PlayStyles+, Top-Down 2D Match Movement & Replay Simulator (`PlayerMovementSimulator`), Top-5 Percentile Radar & 12 per-90 indicators (`PlayerTacticalDossier`), valuation trajectory, transfer history, CSV export |
 | `/transfers` | `TransfersPage` | AppShell | **Silver Transfers CRUD:** Multi-filter paginated table, transfer detail modal, inline-validated create/edit modal, delete confirmation, CSV export |
 | `/profile` | `ProfilePage` | `ProtectedRoute` | Authenticated user account & session details |
 | `/system`, `/admin` | `SystemPage` | AppShell / `admin` (`ProtectedRoute`) | Live `GET /health` latency & status check, Live API vs. Demo Mode switcher, RBAC role display, and admin-only `POST /admin/pipeline/trigger` (requires backend `OPS-01` module, currently planned on backend `develop`; `/admin` enforces `allowedRoles={['admin']}`) |
 
 ### Cross-Cutting UX
+- **2-Tier Domain Navbar & Contextual Sub-Navbar (`AppShell.tsx`):** Clean 5-domain primary bar (`Overview`, `Europe Map`, `Analytics`, `Scouting Data`, `System`) paired with a contextual sub-navigation bar for multi-view sections.
+- **Recruiter Scouting Copilot (`ScoutingCopilotWidget.tsx`):** Global floating assistant answering niche player/club tactical, academy, terrain, and comparison queries locally (`$0` deterministic engine) with optional `VITE_AI_COPILOT_URL` remote hook.
+- **Cookie & Privacy Preferences (`CookieConsentBanner.tsx`):** Immediate consent banner & granular preference modal persisted in `localStorage`.
 - **Bilingual UI (`i18next`):** English default with live English / French (`EN` / `FR`) switching persisted in `localStorage`, plus locale-aware EUR currency, compact number, and date formatting.
-- **Dual Theme (`ThemeContext`):** Instant toggle between `data-theme="light"` (editorial canvas) and `data-theme="dark"` (obsidian/lime contrast).
+- **Dual Theme (`ThemeContext`):** Instant toggle between `data-theme="light"` (editorial canvas) and `data-theme="dark"` (obsidian contrast).
 - **CSV Export (`exportToCsv`):** One-click export across all Q1 to Q4 analytics views, Players, and Transfers.
 - **Responsive Design:** Adaptive grid and navigation layout verified across desktop and `390px` mobile viewports.
 
@@ -114,6 +119,7 @@ Copy `.env.example` to `.env` and adjust as needed:
 | `VITE_API_BASE_URL` | `http://localhost:3000/api/v1` | Base URL for all NestJS REST API calls |
 | `VITE_GOOGLE_CLIENT_ID` | *(optional, empty by default)* | Google Identity Services (GIS) Web Client ID |
 | `VITE_GOOGLE_OAUTH_URL` | *(optional, empty by default)* | Backend Google OAuth redirect URL (e.g. `http://localhost:3000/api/v1/auth/google`) |
+| `VITE_AI_COPILOT_URL` | *(optional, empty by default)* | Custom remote endpoint for Recruiter Copilot (falls back to built-in local scouting engine when unset) |
 
 ## Project Structure
 
@@ -175,9 +181,10 @@ npx vitest run       # Run all Vitest unit tests once (single-run verification)
 ```
 
 ### Unit Test Suite
-Powered by **Vitest** (`jsdom`) and **Testing Library** across 12 test suites (37 tests):
-- **Components & Pages:** `LeagueChartsGrid.test.tsx`, `CapsuleComparisonChart.test.tsx`, `LoginPage.test.tsx`, `RouteGuards.test.tsx`, `PlayerFormModal.test.tsx`, `ErrorBoundary.test.tsx`
-- **Utilities & Core Logic:** `cleanCodeHelpers.test.ts`, `formatters.test.ts`, `i18n.test.ts`, `jwtUtils.test.ts`, `payloadMappers.test.ts`, `httpClient.test.ts`
+Powered by **Vitest** (`jsdom`) and **Testing Library** across **23 test suites (66 tests)**:
+- **Scouting, Map & Copilot:** `EuropeMapPage.test.tsx`, `PlayerOfficialCard.test.tsx`, `PlayerMovementSimulator.test.tsx`, `PlayerAvatar.test.tsx`, `ScoutingCopilotWidget.test.tsx`, `ClubExplorerSection.test.tsx`
+- **Components, Auth & UI:** `LeagueChartsGrid.test.tsx`, `CapsuleComparisonChart.test.tsx`, `ClubSelect.test.tsx`, `CookieConsentBanner.test.tsx`, `GoogleAuthSection.test.tsx`, `LoginPage.test.tsx`, `RouteGuards.test.tsx`, `PlayerFormModal.test.tsx`, `ErrorBoundary.test.tsx`
+- **Utilities, Hooks & API Clients:** `cleanCodeHelpers.test.ts`, `formatters.test.ts`, `i18n.test.ts`, `jwtUtils.test.ts`, `payloadMappers.test.ts`, `httpClient.test.ts`, `referenceApi.test.ts`, `useCompetitionOptions.test.ts`
 
 ## Origin, Reuse & Adaptations
 
