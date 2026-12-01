@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import '../../../i18n';
 import { GoogleAuthSection } from '../components/GoogleAuthButton';
@@ -31,6 +31,7 @@ const googleButton = () => screen.queryByRole('button', { name: /google/i });
 describe('GoogleAuthSection', () => {
   afterEach(() => {
     demoMode = false;
+    delete window.google;
     vi.unstubAllEnvs();
   });
 
@@ -64,5 +65,46 @@ describe('GoogleAuthSection', () => {
     renderSection();
 
     expect(googleButton()).toBeInTheDocument();
+  });
+
+  it('renders official GIS button when client ID is set and GIS is available', async () => {
+    const initialize = vi.fn();
+    const renderButton = vi.fn();
+    const prompt = vi.fn();
+    window.google = {
+      accounts: {
+        id: { initialize, renderButton, prompt },
+      },
+    };
+    vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'client-id.apps.googleusercontent.com');
+    vi.stubEnv('VITE_GOOGLE_OAUTH_URL', '');
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <GoogleAuthSection mode="signin" />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(initialize).toHaveBeenCalledWith(
+        expect.objectContaining({
+          client_id: 'client-id.apps.googleusercontent.com',
+        }),
+      );
+      expect(renderButton).toHaveBeenCalled();
+    });
+    expect(prompt).not.toHaveBeenCalled();
+    expect(googleButton()).not.toBeInTheDocument();
+
+    demoMode = true;
+    rerender(
+      <MemoryRouter>
+        <GoogleAuthSection mode="signin" />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(googleButton()).toBeInTheDocument();
+    });
   });
 });
