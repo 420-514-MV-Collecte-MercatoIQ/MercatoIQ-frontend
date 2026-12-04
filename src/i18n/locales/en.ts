@@ -658,6 +658,12 @@ export const en = {
     redisDown: 'Redis offline',
     runsTitle: 'Pipeline execution history',
     runsEmpty: 'No pipeline run recorded yet.',
+    charts: {
+      layerVolume: 'Documents per medallion layer',
+      durationHistory: 'Pipeline duration (last runs)',
+      triggerBreakdown: 'Runs by trigger and status',
+      documents: 'Documents',
+    },
     columns: {
       runId: 'Run ID',
       trigger: 'Trigger',

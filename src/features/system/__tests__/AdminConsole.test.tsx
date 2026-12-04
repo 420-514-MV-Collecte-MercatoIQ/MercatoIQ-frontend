@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { cloneElement, type ReactElement } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import i18n from '../../../i18n';
@@ -8,6 +9,16 @@ import { DEMO_ADMIN_METRICS } from '../../../shared/mocks/adminFixtures';
 import { SystemPage } from '../pages/SystemPage';
 
 const mockUseAuth = vi.fn();
+
+// Give charts a fixed size: jsdom has no layout, so ResponsiveContainer would measure 0x0
+vi.mock('recharts', async (importOriginal) => {
+  const recharts = await importOriginal<typeof import('recharts')>();
+  return {
+    ...recharts,
+    ResponsiveContainer: ({ children }: { children: ReactElement<{ width?: number; height?: number }> }) =>
+      cloneElement(children, { width: 600, height: 260 }),
+  };
+});
 const mockTrigger = vi.fn();
 
 vi.mock('../../auth/context/AuthContext', () => ({

@@ -16,6 +16,7 @@ import { formatDate } from '../../../shared/utils/formatters';
 import type { PipelineLayer } from '../../../shared/types/domain.types';
 import { getAdminMetrics, triggerPipeline } from '../api/adminApi';
 import { AdminKpiCards } from '../components/AdminKpiCards';
+import { AdminMonitoringCharts } from '../components/AdminMonitoringCharts';
 import { PipelineRunsTable } from '../components/PipelineRunsTable';
 
 const LAYERS: PipelineLayer[] = ['all', 'bronze', 'silver', 'gold'];
@@ -222,6 +223,7 @@ export function SystemPage() {
           {metricsQuery.data && (
             <>
               <AdminKpiCards metrics={metricsQuery.data} />
+              <AdminMonitoringCharts metrics={metricsQuery.data} />
               <Card className="space-y-4">
                 <CardHeader kicker="PIPELINE_LOGS" title={t('system.runsTitle')} />
                 <PipelineRunsTable runs={metricsQuery.data.recentRuns} />
