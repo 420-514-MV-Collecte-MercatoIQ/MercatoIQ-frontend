@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { invalidateAnalyticsAfterMutation } from '../../analytics/utils/invalidateAnalyticsCache';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
 import type {
   CreateTransferPayload,
@@ -28,7 +29,7 @@ export function useCreateTransferMutation() {
     mutationFn: (payload: CreateTransferPayload) => createTransfer(payload),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['transfers'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }
@@ -40,7 +41,7 @@ export function useUpdateTransferMutation() {
       updateTransfer(id, payload),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['transfers'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }
@@ -51,7 +52,7 @@ export function useDeleteTransferMutation() {
     mutationFn: (id: string) => deleteTransfer(id),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['transfers'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }

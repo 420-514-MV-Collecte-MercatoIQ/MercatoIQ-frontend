@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { invalidateAnalyticsAfterMutation } from '../../analytics/utils/invalidateAnalyticsCache';
 import { useDemoMode } from '../../../shared/context/DemoModeContext';
 import type {
   CreatePlayerPayload,
@@ -60,7 +61,7 @@ export function useCreatePlayerMutation() {
     mutationFn: (payload: CreatePlayerPayload) => createPlayer(payload),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['players'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }
@@ -73,7 +74,7 @@ export function useUpdatePlayerMutation() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['players'] });
       void qc.invalidateQueries({ queryKey: ['players', 'detail'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }
@@ -84,7 +85,7 @@ export function useDeletePlayerMutation() {
     mutationFn: (playerId: number) => deletePlayer(playerId),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['players'] });
-      void qc.invalidateQueries({ queryKey: ['analytics', 'kpis'] });
+      invalidateAnalyticsAfterMutation(qc);
     },
   });
 }

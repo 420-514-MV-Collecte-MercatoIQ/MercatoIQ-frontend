@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   disambiguateChartLabels,
   formatCompactEur,
+  formatDuration,
   formatPer90,
   formatRatio,
   formatRoiPercent,
@@ -55,5 +56,12 @@ describe('formatters', () => {
       "Arsenal '24",
       'Liverpool',
     ]);
+  });
+
+  it('formats pipeline durations in ms or seconds', () => {
+    expect(formatDuration(850)).toBe('850 ms');
+    expect(formatDuration(84210)).toBe('84.2 s');
+    expect(formatDuration(null)).toBe('—');
+    expect(formatDuration(-5)).toBe('—');
   });
 });
