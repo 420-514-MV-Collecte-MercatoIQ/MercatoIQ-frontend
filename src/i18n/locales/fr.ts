@@ -661,6 +661,12 @@ export const fr: TranslationDictionary = {
     redisDown: 'Redis hors ligne',
     runsTitle: 'Historique des exécutions du pipeline',
     runsEmpty: 'Aucune exécution enregistrée.',
+    charts: {
+      layerVolume: 'Documents par couche médaillon',
+      durationHistory: 'Durée du pipeline (dernières exécutions)',
+      triggerBreakdown: 'Exécutions par déclencheur et statut',
+      documents: 'Documents',
+    },
     columns: {
       runId: 'ID d’exécution',
       trigger: 'Déclencheur',
