@@ -195,6 +195,8 @@ export const fr: TranslationDictionary = {
     registerSuccess: 'Compte créé. Bienvenue sur MercatoIQ !',
     demoLoginNotice: 'Connecté localement en Mode Démo.',
     adminLoginTitle: 'Portail Administrateur MercatoIQ',
+    adminPortalHeading: 'Portail Admin',
+    adminPortalSubtitle: 'Connexion panneau de contrôle',
     adminPortalBadge: 'ACCÈS RESTREINT · ADMINISTRATEUR',
     submitAdminLogin: 'Connexion Administrateur',
     adminLoginSuccess: 'Connecté à la console d’administration MercatoIQ.',

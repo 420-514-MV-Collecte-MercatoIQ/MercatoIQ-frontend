@@ -193,6 +193,8 @@ export const en = {
     registerSuccess: 'Account created. Welcome to MercatoIQ!',
     demoLoginNotice: 'Signed in locally in Demo Mode.',
     adminLoginTitle: 'MercatoIQ Admin Portal',
+    adminPortalHeading: 'Admin Portal',
+    adminPortalSubtitle: 'Control panel login',
     adminPortalBadge: 'RESTRICTED · ADMINISTRATOR ACCESS',
     submitAdminLogin: 'Sign in as Administrator',
     adminLoginSuccess: 'Signed in to MercatoIQ Admin Console.',
