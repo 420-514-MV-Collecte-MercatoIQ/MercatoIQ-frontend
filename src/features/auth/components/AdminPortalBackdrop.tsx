@@ -14,16 +14,25 @@ export function AdminPortalBackdrop() {
       aria-hidden="true"
       className="pointer-events-none select-none absolute inset-0 overflow-hidden"
     >
+      {/* Soft tonal backdrop wash so the center card stands out cleanly in Light & Dark mode */}
+      <div
+        className="absolute inset-0 opacity-90"
+        style={{
+          background:
+            'radial-gradient(ellipse 90% 70% at 50% 0%, var(--bg-surface-elevated) 0%, var(--bg-canvas) 65%)',
+        }}
+      />
+
       {/* Subtle architectural grid */}
       <div
-        className="absolute inset-0 opacity-[0.35]"
+        className="absolute inset-0 opacity-[0.55]"
         style={{
           backgroundImage:
             'linear-gradient(to right, var(--border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 42%, black 25%, transparent 100%)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 42%, black 30%, transparent 100%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 80% 70% at 50% 42%, black 25%, transparent 100%)',
+            'radial-gradient(ellipse 85% 75% at 50% 42%, black 30%, transparent 100%)',
         }}
       />
 
