@@ -63,16 +63,23 @@ export function AuthLayout({
         </div>
       </main>
 
-      <footer className="relative z-10 py-5 px-6 text-center text-xs text-[var(--text-muted)]">
-        <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">
+      <footer
+        className={cn(
+          'relative z-10 py-5 px-6 text-center text-xs',
+          background
+            ? 'font-medium text-[var(--text-primary)]/85'
+            : 'text-[var(--text-muted)]',
+        )}
+      >
+        <Link to="/terms" className="hover:text-[var(--text-primary)] hover:underline transition-colors">
           {t('legal.termsTitle')}
         </Link>
         {' · '}
-        <Link to="/privacy" className="hover:text-[var(--text-primary)] transition-colors">
+        <Link to="/privacy" className="hover:text-[var(--text-primary)] hover:underline transition-colors">
           {t('legal.privacyTitle')}
         </Link>
         {' · '}
-        <Link to="/contact" className="hover:text-[var(--text-primary)] transition-colors">
+        <Link to="/contact" className="hover:text-[var(--text-primary)] hover:underline transition-colors">
           {t('footer.contact')}
         </Link>
       </footer>
