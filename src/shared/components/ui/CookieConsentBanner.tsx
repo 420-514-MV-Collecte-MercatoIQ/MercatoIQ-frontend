@@ -89,65 +89,60 @@ export function CookieConsentBanner() {
           role="dialog"
           aria-live="polite"
           aria-label={t('cookies.title')}
-          className="fixed bottom-4 left-4 right-4 z-50 flex justify-center pointer-events-none"
+          className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 sm:w-[368px] pointer-events-none"
         >
-          <div className="pointer-events-auto relative w-full max-w-5xl rounded-2xl bg-[#181b20]/96 text-white border border-white/12 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.68)] backdrop-blur-xl px-5 py-5 sm:px-7 sm:py-5 animate-fade-slide-up">
-            <button
-              type="button"
-              onClick={dismissBanner}
-              aria-label={t('cookies.close')}
-              className="absolute top-3 right-3 h-7 w-7 rounded-full inline-flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pr-6 lg:pr-7">
-              <div className="space-y-2 max-w-2xl">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-white/80 shrink-0" />
-                  <h2 className="text-sm sm:text-base font-bold tracking-tight text-white">
-                    {t('cookies.title')}
-                  </h2>
-                </div>
-                <p className="text-xs sm:text-[13px] text-white/75 leading-relaxed">
-                  {t('cookies.description')}
-                </p>
-                <div className="pt-0.5">
-                  <Link
-                    to="/privacy"
-                    onClick={dismissBanner}
-                    className="text-xs font-medium text-white/85 underline underline-offset-4 hover:text-white transition-colors"
-                  >
-                    {t('cookies.privacyLink')}
-                  </Link>
-                </div>
+          <div className="pointer-events-auto relative rounded-2xl bg-[var(--bg-surface)]/96 text-[var(--text-primary)] border border-[var(--border-strong)] shadow-[var(--shadow-float)] backdrop-blur-xl p-5 space-y-3.5 animate-fade-slide-up">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-[var(--accent-primary)] shrink-0" />
+                <h2 className="text-xs font-bold tracking-tight text-[var(--text-primary)]">
+                  {t('cookies.title')}
+                </h2>
               </div>
+              <button
+                type="button"
+                onClick={dismissBanner}
+                aria-label={t('cookies.close')}
+                className="-mt-1 -mr-1 h-6 w-6 rounded-full inline-flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
 
-              <div className="flex flex-col gap-2 w-full sm:w-auto lg:min-w-[290px] shrink-0">
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={declineAll}
-                    className="h-9 px-4 rounded-xl bg-white/95 text-[#111317] text-xs font-semibold hover:bg-white transition-colors cursor-pointer"
-                  >
-                    {t('cookies.decline')}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={acceptAll}
-                    className="h-9 px-4 rounded-xl bg-white text-[#111317] text-xs font-bold hover:bg-[#f1f5f9] transition-colors cursor-pointer"
-                  >
-                    {t('cookies.acceptAll')}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={openPreferences}
-                  className="h-9 px-4 rounded-xl bg-white/95 text-[#111317] text-xs font-semibold hover:bg-white transition-colors cursor-pointer w-full"
-                >
-                  {t('cookies.preferences')}
-                </button>
-              </div>
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              {t('cookies.description')}{' '}
+              <Link
+                to="/privacy"
+                onClick={dismissBanner}
+                className="font-medium text-[var(--text-primary)] underline underline-offset-2 hover:text-[var(--accent-primary)] transition-colors"
+              >
+                {t('cookies.privacyLink')}
+              </Link>
+              {' · '}
+              <button
+                type="button"
+                onClick={openPreferences}
+                className="font-medium text-[var(--text-primary)] underline underline-offset-2 hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+              >
+                {t('cookies.preferences')}
+              </button>
+            </p>
+
+            <div className="flex items-center gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={acceptAll}
+                className="h-8 px-4 rounded-lg bg-[var(--bg-surface)] text-[var(--accent-primary)] border border-[var(--accent-primary)]/45 hover:bg-[var(--accent-primary)] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                {t('cookies.acceptAll')}
+              </button>
+              <button
+                type="button"
+                onClick={declineAll}
+                className="h-8 px-4 rounded-lg bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                {t('cookies.decline')}
+              </button>
             </div>
           </div>
         </aside>
