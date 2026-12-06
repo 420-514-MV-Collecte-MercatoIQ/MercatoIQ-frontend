@@ -82,11 +82,11 @@ export function SystemPage() {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-5">
-        {/* Live API Health Check */}
+        {/* Live API Health Check (full technical diagnostics for admins only) */}
         <Card className="space-y-5">
           <CardHeader
-            kicker="GET /HEALTH"
-            title={t('system.healthCardTitle')}
+            kicker={canManagePipeline ? 'GET /HEALTH' : 'STATUS'}
+            title={canManagePipeline ? t('system.healthCardTitle') : t('system.publicStatusTitle')}
             action={
               <Badge tone={healthQuery.isSuccess ? 'positive' : 'negative'}>
                 {healthQuery.isSuccess ? t('system.healthy') : t('system.unreachable')}
@@ -94,31 +94,39 @@ export function SystemPage() {
             }
           />
 
-          <div className="space-y-3 text-sm">
-            {[
-              [t('system.endpoint'), API_BASE_URL],
-              [t('system.service'), healthQuery.data?.service ?? 'MercatoIQ API'],
-              [t('system.version'), healthQuery.data?.version ?? 'v1'],
-              [
-                t('system.latency'),
-                healthQuery.data ? `${healthQuery.data.latencyMs} ms` : '—',
-              ],
-              [
-                t('system.timestamp'),
-                healthQuery.data?.timestamp ? formatDate(healthQuery.data.timestamp, lang) : '—',
-              ],
-            ].map(([label, val]) => (
-              <div
-                key={label}
-                className="flex items-center justify-between gap-4 py-2 border-b border-[var(--border-subtle)]"
-              >
-                <span className="text-[var(--text-secondary)]">{label}</span>
-                <span className="font-mono-num text-xs font-semibold text-[var(--text-primary)] truncate max-w-[60%]">
-                  {val}
-                </span>
-              </div>
-            ))}
-          </div>
+          {canManagePipeline ? (
+            <div className="space-y-3 text-sm">
+              {[
+                [t('system.endpoint'), API_BASE_URL],
+                [t('system.service'), healthQuery.data?.service ?? 'MercatoIQ API'],
+                [t('system.version'), healthQuery.data?.version ?? 'v1'],
+                [
+                  t('system.latency'),
+                  healthQuery.data ? `${healthQuery.data.latencyMs} ms` : '—',
+                ],
+                [
+                  t('system.timestamp'),
+                  healthQuery.data?.timestamp ? formatDate(healthQuery.data.timestamp, lang) : '—',
+                ],
+              ].map(([label, val]) => (
+                <div
+                  key={label}
+                  className="flex items-center justify-between gap-4 py-2 border-b border-[var(--border-subtle)]"
+                >
+                  <span className="text-[var(--text-secondary)]">{label}</span>
+                  <span className="font-mono-num text-xs font-semibold text-[var(--text-primary)] truncate max-w-[60%]">
+                    {val}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+              {healthQuery.isSuccess
+                ? t('system.publicHealthyDesc')
+                : t('system.publicUnreachableDesc')}
+            </p>
+          )}
 
           <Button
             variant="secondary"
@@ -129,7 +137,7 @@ export function SystemPage() {
             {t('system.checkNow')}
           </Button>
 
-          {healthQuery.isError && (
+          {canManagePipeline && healthQuery.isError && (
             <div
               role="alert"
               className="rounded-2xl px-3.5 py-2.5 text-xs font-medium bg-[var(--accent-negative-soft)] text-[var(--accent-negative)] border border-[var(--accent-negative)]/30"

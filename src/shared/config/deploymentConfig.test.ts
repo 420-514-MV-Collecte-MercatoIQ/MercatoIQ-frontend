@@ -25,6 +25,14 @@ describe('Production hosting configuration (DEPLOY-03)', () => {
         destination: 'https://mercatoiq-api.onrender.com/api/v1/:path*',
       },
       {
+        source: '/api/docs',
+        destination: 'https://mercatoiq-api.onrender.com/api/docs',
+      },
+      {
+        source: '/api/docs/:path*',
+        destination: 'https://mercatoiq-api.onrender.com/api/docs/:path*',
+      },
+      {
         source: '/(.*)',
         destination: '/index.html',
       },
