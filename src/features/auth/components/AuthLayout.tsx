@@ -7,12 +7,14 @@ import { ThemeToggle } from '../../../shared/components/ui/ThemeToggle';
 import { cn } from '../../../shared/utils/formatters';
 
 interface AuthLayoutProps {
-  title: string;
+  title?: string;
   children: ReactNode;
   belowCard?: ReactNode;
   background?: ReactNode;
+  cardHeader?: ReactNode;
   cardDecor?: ReactNode;
   cardClassName?: string;
+  hideHeaderLogo?: boolean;
 }
 
 export function AuthLayout({
@@ -20,8 +22,10 @@ export function AuthLayout({
   children,
   belowCard,
   background,
+  cardHeader,
   cardDecor,
   cardClassName,
+  hideHeaderLogo = false,
 }: AuthLayoutProps) {
   const { t } = useTranslation();
 
@@ -29,7 +33,7 @@ export function AuthLayout({
     <div className="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {background}
       <header className="relative z-10 w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-        <BrandLogo to="/" />
+        {hideHeaderLogo ? <span /> : <BrandLogo to="/" />}
         <div className="flex items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
@@ -46,9 +50,12 @@ export function AuthLayout({
           >
             {cardDecor}
             <div className="relative z-10 space-y-6">
-              <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                {title}
-              </h1>
+              {cardHeader ??
+                (title && (
+                  <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                    {title}
+                  </h1>
+                ))}
               {children}
             </div>
           </div>
