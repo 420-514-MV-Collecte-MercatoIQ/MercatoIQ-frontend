@@ -66,7 +66,7 @@ describe('AdminLoginPage & adminDomain helpers', () => {
     fireEvent.change(screen.getByLabelText(i18n.t('auth.passwordLabel')), {
       target: { value: 'StrongPass123!' },
     });
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.submitAdminLogin') }));
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.submitLogin') }));
 
     expect(await screen.findByText(i18n.t('auth.adminRoleRequired'))).toBeInTheDocument();
     expect(mockLogout).toHaveBeenCalledTimes(1);
@@ -86,7 +86,7 @@ describe('AdminLoginPage & adminDomain helpers', () => {
     fireEvent.change(screen.getByLabelText(i18n.t('auth.passwordLabel')), {
       target: { value: 'AdminPass123!' },
     });
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.submitAdminLogin') }));
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.submitLogin') }));
 
     await waitFor(() => {
       expect(screen.getByText('Admin Console Destination')).toBeInTheDocument();

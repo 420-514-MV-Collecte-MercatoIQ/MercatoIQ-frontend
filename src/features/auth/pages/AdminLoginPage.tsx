@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { getApiErrorMessage } from '../../../shared/api/httpClient';
 import { Spinner } from '../../../shared/components/ui/Loaders';
 import { useToast } from '../../../shared/context/ToastContext';
@@ -71,10 +71,34 @@ export function AdminLoginPage() {
 
   return (
     <AuthLayout
-      title={t('auth.adminLoginTitle')}
+      hideHeaderLogo
       background={<AdminPortalBackdrop />}
       cardDecor={<AdminCardWaveDecor />}
       cardClassName="pb-16 sm:pb-20"
+      cardHeader={
+        <div className="flex flex-col items-center text-center pt-1 pb-2 space-y-3">
+          <div className="inline-flex items-center gap-2.5">
+            <svg
+              viewBox="0 0 32 32"
+              className="h-9 w-9 text-[var(--text-primary)] shrink-0"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M4 8.5Q16 3.5 28 8.5L26.4 10.6Q16 6.4 5.6 10.6Z" />
+              <path d="M5.5 13H10.2L16 20.2L21.8 13H26.5L23.4 27.5H20.1L21.8 18.6L16 25.4L10.2 18.6L11.9 27.5H8.6Z" />
+            </svg>
+            <span className="font-bold text-2xl tracking-tight text-[var(--text-primary)]">
+              Mercato<span className="text-[var(--accent-primary)]">IQ</span>
+            </span>
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-lg font-bold tracking-[0.14em] uppercase text-[var(--text-primary)]">
+              {t('auth.adminPortalHeading')}
+            </h1>
+            <p className="text-xs text-[var(--text-muted)]">{t('auth.adminPortalSubtitle')}</p>
+          </div>
+        </div>
+      }
       belowCard={
         <div className="text-center space-y-2 text-xs text-[var(--text-secondary)]">
           <a
@@ -87,11 +111,6 @@ export function AdminLoginPage() {
         </div>
       }
     >
-      <div className="flex items-center justify-center gap-2 rounded-lg px-3 py-2 bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--accent-primary)]">
-        <ShieldCheck className="h-4 w-4 shrink-0" />
-        <span>{t('auth.adminPortalBadge')}</span>
-      </div>
-
       {isAuthenticated && user && !isAdmin && (
         <div
           role="alert"
@@ -119,7 +138,10 @@ export function AdminLoginPage() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="admin-login-email" className="block text-xs font-medium text-[var(--text-secondary)]">
+          <label
+            htmlFor="admin-login-email"
+            className="block text-xs font-medium text-[var(--text-secondary)]"
+          >
             {t('auth.emailLabel')}
           </label>
           <input
@@ -154,7 +176,7 @@ export function AdminLoginPage() {
           )}
         >
           {submitting && <Spinner size="sm" />}
-          <span>{submitting ? t('common.loading') : t('auth.submitAdminLogin')}</span>
+          <span>{submitting ? t('common.loading') : t('auth.submitLogin')}</span>
         </button>
       </form>
     </AuthLayout>
