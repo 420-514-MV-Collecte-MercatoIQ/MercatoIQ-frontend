@@ -122,6 +122,20 @@ Copy `.env.example` to `.env` and adjust as needed:
 | `VITE_GOOGLE_OAUTH_URL` | *(optional, empty by default)* | Backend Google OAuth redirect URL (e.g. `http://localhost:3000/api/v1/auth/google`) |
 | `VITE_AI_COPILOT_URL` | *(optional, empty by default)* | Custom remote endpoint for Recruiter Copilot (falls back to built-in local scouting engine when unset) |
 
+## Production Deployment (Vercel / Netlify)
+
+The repository includes zero-config hosting manifests for both **Vercel** ([`vercel.json`](vercel.json)) and **Netlify** ([`netlify.toml`](netlify.toml) + [`public/_redirects`](public/_redirects)):
+
+- **Build command:** `npm run build` · **Output directory:** `dist`
+- **SPA Routing Fallback:** All deep-linked React Router routes (`/dashboard`, `/europe-map`, `/players/:id`, `/admin`, etc.) rewrite to `/index.html` (`200`) so browser refreshes never return `404`.
+- **Caching & Security Headers:** Long-lived immutable caching on `/assets/*` plus `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy: strict-origin-when-cross-origin`.
+
+### Required Production Configuration
+1. Connect `420-514-MV-Collecte-MercatoIQ/MercatoIQ-frontend` to **Vercel** or **Netlify** (branch `main`).
+2. Set `VITE_API_BASE_URL` in the hosting dashboard to the live HTTPS backend URL from **`DEPLOY-02` (`#24`)** (e.g., `https://<api-host>/api/v1`), plus optional `VITE_GOOGLE_CLIENT_ID` / `VITE_GOOGLE_OAUTH_URL` if Google OAuth is enabled.
+3. Ensure the backend `CORS_ORIGIN` environment variable includes the deployed frontend HTTPS origin.
+4. Smoke-test `/dashboard` (KPIs, club explorer, Q1–Q4 Gold charts, Silver CRUD), `/admin` (pipeline trigger & metrics), and a hard refresh on a nested route such as `/club-roi`.
+
 ## Project Structure
 
 ```text
@@ -184,10 +198,10 @@ npx vitest run       # Run all Vitest unit tests once (single-run verification)
 ```
 
 ### Unit Test Suite
-Powered by **Vitest** (`jsdom`) and **Testing Library** across **28 test suites (90 tests)**:
+Powered by **Vitest** (`jsdom`) and **Testing Library** across **29 test suites (92 tests)**:
 - **Scouting, Map & Copilot:** `EuropeMapPage.test.tsx`, `PlayerOfficialCard.test.tsx`, `PlayerMovementSimulator.test.tsx`, `PlayerAvatar.test.tsx`, `ScoutingCopilotWidget.test.tsx`, `ClubExplorerSection.test.tsx`
 - **Components, Auth, RBAC & Admin:** `LeagueChartsGrid.test.tsx`, `CapsuleComparisonChart.test.tsx`, `ClubSelect.test.tsx`, `CookieConsentBanner.test.tsx`, `GoogleAuthSection.test.tsx`, `LoginPage.test.tsx`, `RouteGuards.test.tsx`, `CrudRbac.test.tsx`, `AdminConsole.test.tsx`, `SystemPage.test.tsx`, `adminChartData.test.ts`, `PlayerFormModal.test.tsx`, `ErrorBoundary.test.tsx`
-- **Utilities, Hooks, Cache & API Clients:** `crudAnalyticsInvalidation.test.tsx`, `cleanCodeHelpers.test.ts`, `formatters.test.ts`, `i18n.test.ts`, `jwtUtils.test.ts`, `payloadMappers.test.ts`, `httpClient.test.ts`, `referenceApi.test.ts`, `useCompetitionOptions.test.ts`
+- **Utilities, Hooks, Config & API Clients:** `deploymentConfig.test.ts`, `crudAnalyticsInvalidation.test.tsx`, `cleanCodeHelpers.test.ts`, `formatters.test.ts`, `i18n.test.ts`, `jwtUtils.test.ts`, `payloadMappers.test.ts`, `httpClient.test.ts`, `referenceApi.test.ts`, `useCompetitionOptions.test.ts`
 
 ## Origin, Reuse & Adaptations
 
