@@ -67,10 +67,21 @@ describe('SystemPage in Demo Mode', () => {
     expect(screen.queryByText(i18n.t('system.charts.layerVolume'))).not.toBeInTheDocument();
   });
 
-  it('hides KPIs and charts from non-admin users', () => {
+  it('hides KPIs, charts, and internal API endpoint details from non-admin users', () => {
     mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: false, user: { role: 'user' } });
     renderPage();
 
     expect(screen.queryByText(i18n.t('system.charts.triggerBreakdown'))).not.toBeInTheDocument();
+    expect(screen.queryByText(i18n.t('system.endpoint'))).not.toBeInTheDocument();
+    expect(screen.queryByText(i18n.t('system.latency'))).not.toBeInTheDocument();
+    expect(screen.getByText(i18n.t('system.publicStatusTitle'))).toBeInTheDocument();
+  });
+
+  it('shows internal API endpoint and diagnostics to admins', async () => {
+    mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: true, user: { role: 'admin' } });
+    renderPage();
+
+    expect(await screen.findByText(i18n.t('system.endpoint'))).toBeInTheDocument();
+    expect(screen.getByText(i18n.t('system.latency'))).toBeInTheDocument();
   });
 });

@@ -4,10 +4,13 @@ import { ChevronDown, Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
 import { API_BASE_URL } from '../../../shared/api/httpClient';
 import { Card, CardHeader } from '../../../shared/components/ui/Card';
 import { cn } from '../../../shared/utils/formatters';
+import { useAuth } from '../../auth/context/AuthContext';
 
 export function ContactInfoPanel() {
   const { t } = useTranslation();
+  const { isAuthenticated, isAdmin } = useAuth();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const canViewApiDocs = isAuthenticated && isAdmin;
   const swaggerUrl = API_BASE_URL.replace(/\/api\/v1\/?$/, '/api/docs');
 
   const faqs = [
@@ -45,15 +48,17 @@ export function ContactInfoPanel() {
               <div className="text-xs text-[var(--text-secondary)]">{t('contact.slaValue')}</div>
             </div>
           </div>
-          <a
-            href={swaggerUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-2xl p-3 bg-[var(--bg-surface-elevated)] hover:border-[var(--accent-primary)] border border-transparent transition-colors text-xs font-semibold"
-          >
-            <span>{t('contact.apiDocsLink')}</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-          </a>
+          {canViewApiDocs && (
+            <a
+              href={swaggerUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-2xl p-3 bg-[var(--bg-surface-elevated)] hover:border-[var(--accent-primary)] border border-transparent transition-colors text-xs font-semibold"
+            >
+              <span>{t('contact.apiDocsLink')}</span>
+              <ExternalLink className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+            </a>
+          )}
         </div>
       </Card>
 

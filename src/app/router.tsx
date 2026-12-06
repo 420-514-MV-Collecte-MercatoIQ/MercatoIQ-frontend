@@ -8,12 +8,16 @@ import { Button } from '../shared/components/ui/Button';
 import { CookieConsentBanner } from '../shared/components/ui/CookieConsentBanner';
 import { PageLoader, TopProgressBar } from '../shared/components/ui/Loaders';
 import { GuestRoute, ProtectedRoute } from '../features/auth/components/RouteGuards';
+import { isAdminSubdomain } from '../shared/utils/adminDomain';
 
 const LandingPage = lazy(() =>
   import('../features/landing/pages/LandingPage').then((m) => ({ default: m.LandingPage })),
 );
 const LoginPage = lazy(() =>
   import('../features/auth/pages/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
+const AdminLoginPage = lazy(() =>
+  import('../features/auth/pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })),
 );
 const RegisterPage = lazy(() =>
   import('../features/auth/pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
@@ -89,13 +93,16 @@ function NotFoundPage() {
 }
 
 export function AppRouter() {
+  const adminHost = isAdminSubdomain();
+
   return (
     <BrowserRouter>
       <ScrollToTop />
       <TopProgressBar />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={adminHost ? <AdminLoginPage /> : <LandingPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<LegalPage mode="privacy" />} />

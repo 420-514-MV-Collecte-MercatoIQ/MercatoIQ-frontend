@@ -7,6 +7,7 @@ import { Card } from '../../../shared/components/ui/Card';
 import { Button } from '../../../shared/components/ui/Button';
 import { useAuth } from '../context/AuthContext';
 import { getRedirectPath } from '../utils/authSession';
+import { isAdminSubdomain } from '../../../shared/utils/adminDomain';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -23,7 +24,9 @@ export function ProtectedRoute({ children, allowedRoles }: ProtectedRouteProps) 
   }
 
   if (!isAuthenticated || !user) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    const loginPath =
+      allowedRoles?.includes('admin') || isAdminSubdomain() ? '/admin/login' : '/login';
+    return <Navigate to={loginPath} state={{ from: location }} replace />;
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
