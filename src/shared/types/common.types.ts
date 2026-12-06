@@ -7,6 +7,9 @@ export interface AuthUser {
   email: string;
   role: UserRole;
   name?: string;
+  first_name?: string;
+  last_name?: string;
+  organization?: string;
   avatarUrl?: string;
   provider?: AuthProviderType;
 }
@@ -24,6 +27,9 @@ export interface LoginPayload {
 export interface RegisterPayload {
   email: string;
   password: string;
+  first_name?: string;
+  last_name?: string;
+  organization?: string;
 }
 
 export interface GoogleAuthPayload {

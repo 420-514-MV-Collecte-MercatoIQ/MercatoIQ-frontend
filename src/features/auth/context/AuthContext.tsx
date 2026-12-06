@@ -121,12 +121,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(
     async (payload: RegisterPayload): Promise<AuthResponse> => {
       if (isDemoMode) {
+        const fullName = [payload.first_name?.trim(), payload.last_name?.trim()]
+          .filter(Boolean)
+          .join(' ');
         const mockRes: AuthResponse = {
           access_token: 'demo-jwt-token',
           user: {
             id: 'demo-user-2',
             email: payload.email.trim().toLowerCase(),
             role: 'user',
+            ...(fullName ? { name: fullName } : {}),
+            ...(payload.first_name?.trim() ? { first_name: payload.first_name.trim() } : {}),
+            ...(payload.last_name?.trim() ? { last_name: payload.last_name.trim() } : {}),
+            ...(payload.organization?.trim() ? { organization: payload.organization.trim() } : {}),
             provider: 'local',
           },
         };
