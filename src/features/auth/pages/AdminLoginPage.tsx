@@ -10,6 +10,7 @@ import { getMainSiteUrl } from '../../../shared/utils/adminDomain';
 import { cn } from '../../../shared/utils/formatters';
 import { isValidEmail } from '../../../shared/utils/validation';
 import { AuthLayout } from '../components/AuthLayout';
+import { AdminPortalBackdrop } from '../components/AdminPortalBackdrop';
 import { PasswordField } from '../components/PasswordField';
 import { useAuth } from '../context/AuthContext';
 
@@ -71,6 +72,7 @@ export function AdminLoginPage() {
   return (
     <AuthLayout
       title={t('auth.adminLoginTitle')}
+      background={<AdminPortalBackdrop />}
       belowCard={
         <div className="text-center space-y-2 text-xs text-[var(--text-secondary)]">
           <a
