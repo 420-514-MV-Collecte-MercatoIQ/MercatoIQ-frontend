@@ -30,6 +30,33 @@ declare global {
 const GIS_SCRIPT_URL = 'https://accounts.google.com/gsi/client';
 const GIS_LOAD_TIMEOUT_MS = 10_000;
 
+type GisCallback = (response: { credential?: string }) => void;
+
+let activeGisCallback: GisCallback | null = null;
+const initializedClients = new WeakMap<GoogleAccountsId, string>();
+
+/**
+ * Initializes Google Identity Services once per GIS instance & client ID,
+ * routing credential responses to the latest mounted component callback.
+ */
+export function initializeGoogleIdentity(
+  gis: GoogleAccountsId,
+  clientId: string,
+  callback: GisCallback,
+): void {
+  activeGisCallback = callback;
+  if (initializedClients.get(gis) === clientId) {
+    return;
+  }
+  initializedClients.set(gis, clientId);
+  gis.initialize({
+    client_id: clientId,
+    callback: (response) => {
+      activeGisCallback?.(response);
+    },
+  });
+}
+
 export function loadGoogleIdentityScript(): Promise<GoogleAccountsId> {
   if (window.google?.accounts?.id) {
     return Promise.resolve(window.google.accounts.id);

@@ -7,7 +7,10 @@ import { useDemoMode } from '../../../shared/context/DemoModeContext';
 import { useToast } from '../../../shared/context/ToastContext';
 import { useAuth } from '../context/AuthContext';
 import { getRedirectPath } from '../utils/authSession';
-import { loadGoogleIdentityScript } from '../utils/googleIdentityLoader';
+import {
+  initializeGoogleIdentity,
+  loadGoogleIdentityScript,
+} from '../utils/googleIdentityLoader';
 
 function getGoogleClientId(): string {
   return import.meta.env.VITE_GOOGLE_CLIENT_ID?.toString().trim() ?? '';
@@ -97,11 +100,8 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
     loadGoogleIdentityScript()
       .then((gis) => {
         if (cancelled || !gisContainerRef.current) return;
-        gis.initialize({
-          client_id: googleClientId,
-          callback: (response) => {
-            void handleCredentialCallback(response);
-          },
+        initializeGoogleIdentity(gis, googleClientId, (response) => {
+          void handleCredentialCallback(response);
         });
         const measuredWidth = wrapperRef.current?.offsetWidth ?? 0;
         const clampedWidth = measuredWidth > 0 ? Math.min(Math.max(measuredWidth, 240), 400) : 360;
@@ -157,11 +157,8 @@ export function GoogleAuthButton({ mode = 'signin' }: { mode?: 'signin' | 'signu
     setLoading(true);
     try {
       const gis = await loadGoogleIdentityScript();
-      gis.initialize({
-        client_id: googleClientId,
-        callback: (response) => {
-          void handleCredentialCallback(response);
-        },
+      initializeGoogleIdentity(gis, googleClientId, (response) => {
+        void handleCredentialCallback(response);
       });
 
       gis.prompt((notification) => {
