@@ -9,14 +9,16 @@ interface AuthLayoutProps {
   title: string;
   children: ReactNode;
   belowCard?: ReactNode;
+  background?: ReactNode;
 }
 
-export function AuthLayout({ title, children, belowCard }: AuthLayoutProps) {
+export function AuthLayout({ title, children, belowCard, background }: AuthLayoutProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+    <div className="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {background}
+      <header className="relative z-10 w-full max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <BrandLogo to="/" />
         <div className="flex items-center gap-2">
           <LanguageToggle />
@@ -24,7 +26,7 @@ export function AuthLayout({ title, children, belowCard }: AuthLayoutProps) {
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-6">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6">
         <div className="w-full max-w-[440px] space-y-6">
           <div className="surface-card rounded-2xl p-8 sm:p-10 space-y-6">
             <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">{title}</h1>
@@ -34,7 +36,7 @@ export function AuthLayout({ title, children, belowCard }: AuthLayoutProps) {
         </div>
       </main>
 
-      <footer className="py-5 px-6 text-center text-xs text-[var(--text-muted)]">
+      <footer className="relative z-10 py-5 px-6 text-center text-xs text-[var(--text-muted)]">
         <Link to="/terms" className="hover:text-[var(--text-primary)] transition-colors">
           {t('legal.termsTitle')}
         </Link>
