@@ -53,7 +53,7 @@ describe('Players CRUD RBAC gating', () => {
   });
 
   it('shows a read-only table to guests in Live API mode', () => {
-    mockUseAuth.mockReturnValue({ isAuthenticated: false });
+    mockUseAuth.mockReturnValue({ isAuthenticated: false, isAdmin: false });
     renderPage();
 
     expect(screen.getByText('Test Player')).toBeInTheDocument();
@@ -62,8 +62,18 @@ describe('Players CRUD RBAC gating', () => {
     expect(screen.queryByLabelText(i18n.t('common.delete'))).not.toBeInTheDocument();
   });
 
-  it('shows mutation controls to authenticated users', () => {
-    mockUseAuth.mockReturnValue({ isAuthenticated: true });
+  it('shows a read-only table to non-admin authenticated users', () => {
+    mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: false });
+    renderPage();
+
+    expect(screen.getByText('Test Player')).toBeInTheDocument();
+    expect(screen.queryByText(i18n.t('players.addPlayer'))).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(i18n.t('common.edit'))).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(i18n.t('common.delete'))).not.toBeInTheDocument();
+  });
+
+  it('shows mutation controls only to authenticated admins', () => {
+    mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: true });
     renderPage();
 
     expect(screen.getByText(i18n.t('players.addPlayer'))).toBeInTheDocument();
@@ -72,7 +82,7 @@ describe('Players CRUD RBAC gating', () => {
   });
 
   it('shows mutation controls and a badge in Demo Mode', () => {
-    mockUseAuth.mockReturnValue({ isAuthenticated: false });
+    mockUseAuth.mockReturnValue({ isAuthenticated: false, isAdmin: false });
     mockUseDemoMode.mockReturnValue({ isDemoMode: true });
     renderPage();
 
