@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { warmUpApi } from '../../../shared/api/httpClient';
 import { BrandLogo } from '../../../shared/components/layout/BrandLogo';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { ThemeToggle } from '../../../shared/components/ui/ThemeToggle';
@@ -28,6 +29,10 @@ export function AuthLayout({
   hideHeaderLogo = false,
 }: AuthLayoutProps) {
   const { t } = useTranslation();
+
+  useEffect(() => {
+    warmUpApi();
+  }, []);
 
   return (
     <div className="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)]">
