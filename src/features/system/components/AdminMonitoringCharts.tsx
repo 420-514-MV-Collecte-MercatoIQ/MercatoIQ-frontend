@@ -16,7 +16,12 @@ import { ChartTooltipCard } from '../../../shared/components/charts/ChartTooltip
 import { StripedBarChart } from '../../../shared/components/charts/StripedBarChart';
 import { Card, CardHeader } from '../../../shared/components/ui/Card';
 import type { AdminMetrics } from '../../../shared/types/domain.types';
-import { formatDate, formatDateTime, formatInteger } from '../../../shared/utils/formatters';
+import {
+  formatCompactNumber,
+  formatDate,
+  formatDateTime,
+  formatInteger,
+} from '../../../shared/utils/formatters';
 import {
   buildDurationSeries,
   buildLayerVolumeData,
@@ -63,7 +68,7 @@ function DurationHistoryChart({ data, lang }: { data: DurationChartRow[]; lang: 
             tickLine={false}
             axisLine={false}
             tick={AXIS_TICK}
-            width={44}
+            width={54}
             tickFormatter={(v) => `${v} s`}
           />
           <Tooltip
@@ -209,7 +214,7 @@ export function AdminMonitoringCharts({ metrics }: { metrics: AdminMetrics }) {
           data={layerData}
           height={260}
           valueLabel={t('system.charts.documents')}
-          tickFormatter={(v) => formatInteger(v, lang)}
+          tickFormatter={(v) => formatCompactNumber(v, lang)}
         />
       </Card>
 

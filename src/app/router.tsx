@@ -112,9 +112,13 @@ export function AppRouter() {
           <Route
             path="/login"
             element={
-              <GuestRoute>
-                <LoginPage />
-              </GuestRoute>
+              adminHost ? (
+                <AdminLoginPage />
+              ) : (
+                <GuestRoute>
+                  <LoginPage />
+                </GuestRoute>
+              )
             }
           />
           <Route
