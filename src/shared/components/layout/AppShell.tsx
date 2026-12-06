@@ -9,6 +9,7 @@ import { cn } from '../../utils/formatters';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { BrandLogo } from './BrandLogo';
 import { Footer } from './Footer';
+import { TacticalPitchBackdrop } from './TacticalPitchBackdrop';
 import { UserSessionMenu } from './UserSessionMenu';
 import {
   APP_NAV_SECTIONS,
@@ -25,8 +26,9 @@ export function AppShell() {
   const showSubNav = Boolean(activeSection && activeSection.items.length > 1);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
+    <div className="relative min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <TacticalPitchBackdrop />
+      <header className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/88 backdrop-blur-md border-b border-[var(--border-subtle)]">
         {/* Primary Top Navigation Bar */}
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -154,7 +156,7 @@ export function AppShell() {
         )}
       </header>
 
-      <div className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div className="relative z-10 flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <main className="min-w-0">
           <ErrorBoundary variant="section" resetKeys={[location.pathname]}>
             <Outlet />
@@ -162,7 +164,9 @@ export function AppShell() {
         </main>
       </div>
 
-      <Footer compact />
+      <div className="relative z-10">
+        <Footer compact />
+      </div>
       {!isAdminSubdomain() && !location.pathname.startsWith('/admin') && (
         <ScoutingCopilotWidget />
       )}
