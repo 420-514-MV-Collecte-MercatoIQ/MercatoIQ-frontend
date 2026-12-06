@@ -100,10 +100,10 @@ export function AdminLoginPage() {
         </div>
       }
       belowCard={
-        <div className="text-center space-y-2 text-xs text-[var(--text-secondary)]">
+        <div className="text-center space-y-2 text-xs">
           <a
             href={mainSiteUrl}
-            className="inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium bg-[var(--bg-surface)]/85 backdrop-blur-sm border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>{t('auth.backToMainSite')}</span>
