@@ -74,7 +74,7 @@ export function AdminLoginPage() {
       hideHeaderLogo
       background={<AdminPortalBackdrop />}
       cardDecor={<AdminCardWaveDecor />}
-      cardClassName="pb-16 sm:pb-20"
+      cardClassName="pb-16 sm:pb-20 border border-[var(--border-strong)] shadow-2xl"
       cardHeader={
         <div className="flex flex-col items-center text-center pt-1 pb-2 space-y-3">
           <div className="inline-flex items-center gap-2.5">
