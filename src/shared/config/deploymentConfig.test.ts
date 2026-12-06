@@ -19,10 +19,16 @@ describe('Production hosting configuration (DEPLOY-03)', () => {
     expect(config.framework).toBe('vite');
     expect(config.buildCommand).toBe('npm run build');
     expect(config.outputDirectory).toBe('dist');
-    expect(config.rewrites).toContainEqual({
-      source: '/(.*)',
-      destination: '/index.html',
-    });
+    expect(config.rewrites).toEqual([
+      {
+        source: '/api/v1/:path*',
+        destination: 'https://mercatoiq-api.onrender.com/api/v1/:path*',
+      },
+      {
+        source: '/(.*)',
+        destination: '/index.html',
+      },
+    ]);
 
     const globalHeaders =
       config.headers?.find((entry) => entry.source === '/(.*)')?.headers ?? [];
