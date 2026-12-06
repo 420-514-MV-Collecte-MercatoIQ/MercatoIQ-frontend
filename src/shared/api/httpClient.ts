@@ -117,13 +117,33 @@ export function assertPaginatedPayload<T>(
   return data as PaginatedResponse<T>;
 }
 
+export const DEFAULT_HTTP_TIMEOUT_MS = 45_000;
+export const AUTH_REQUEST_TIMEOUT_MS = 60_000;
+
 export const httpClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: DEFAULT_HTTP_TIMEOUT_MS,
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+const WARMUP_COOLDOWN_MS = 5 * 60 * 1000;
+let lastWarmUpAt = 0;
+
+/**
+ * Fires a silent background GET /health ping (throttled to once every 5 min)
+ * to wake up cold-started backend containers while the user fills out auth forms.
+ */
+export function warmUpApi(): void {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+  const now = Date.now();
+  if (now - lastWarmUpAt < WARMUP_COOLDOWN_MS) return;
+  lastWarmUpAt = now;
+
+  const healthUrl = `${API_BASE_URL.replace(/\/+$/, '')}/health`;
+  void fetch(healthUrl, { method: 'GET', cache: 'no-store' }).catch(() => {});
+}
 
 httpClient.interceptors.request.use((config) => {
   const token = safeStorageGet(TOKEN_STORAGE_KEY);
