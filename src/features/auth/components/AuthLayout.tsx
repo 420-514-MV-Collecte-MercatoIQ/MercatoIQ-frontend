@@ -4,15 +4,25 @@ import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '../../../shared/components/layout/BrandLogo';
 import { LanguageToggle } from '../../../shared/components/ui/LanguageToggle';
 import { ThemeToggle } from '../../../shared/components/ui/ThemeToggle';
+import { cn } from '../../../shared/utils/formatters';
 
 interface AuthLayoutProps {
   title: string;
   children: ReactNode;
   belowCard?: ReactNode;
   background?: ReactNode;
+  cardDecor?: ReactNode;
+  cardClassName?: string;
 }
 
-export function AuthLayout({ title, children, belowCard, background }: AuthLayoutProps) {
+export function AuthLayout({
+  title,
+  children,
+  belowCard,
+  background,
+  cardDecor,
+  cardClassName,
+}: AuthLayoutProps) {
   const { t } = useTranslation();
 
   return (
@@ -28,9 +38,19 @@ export function AuthLayout({ title, children, belowCard, background }: AuthLayou
 
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-6">
         <div className="w-full max-w-[440px] space-y-6">
-          <div className="surface-card rounded-2xl p-8 sm:p-10 space-y-6">
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">{title}</h1>
-            {children}
+          <div
+            className={cn(
+              'surface-card relative overflow-hidden rounded-2xl p-8 sm:p-10',
+              cardClassName,
+            )}
+          >
+            {cardDecor}
+            <div className="relative z-10 space-y-6">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                {title}
+              </h1>
+              {children}
+            </div>
           </div>
           {belowCard}
         </div>
